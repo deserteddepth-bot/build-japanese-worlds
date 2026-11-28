@@ -1,0 +1,12 @@
+interface:
+  display_name: Japanese Worldbuilding
+  short_description: Japanese architecture, materials, and worldbuilding
+  default_prompt: Use $build-japanese-worlds to build a Japanese architectural
+    environment from my references with coherent construction, materials, and weathering.
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

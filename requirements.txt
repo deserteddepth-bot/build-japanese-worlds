@@ -1,0 +1,5 @@
+# Tested host-tool environment: Python 3.12.14.
+# Blender-facing helpers use Blender's own Python runtime.
+numpy==2.3.5
+scipy==1.17.0
+Pillow==13.0.0
