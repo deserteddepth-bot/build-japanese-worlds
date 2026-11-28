@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.0",
+  "source_state": {
+    "project_id": "SyntheticRestorationCar",
+    "revision_id": "damage_snapshot_01",
+    "seed": 42,
+    "components": [
+      {
+        "id": "fender_fl",
+        "instance_id": "car42.fender_fl",
+        "part_id": "fender_fl_original",
+        "variant_id": "steel_standard",
+        "state": {
+          "geometry": "dented",
+          "soil": "mud",
+          "coating": "chipped_blue",
+          "corrosion": "surface_rust",
+          "attachment": "hanging",
+          "function": "passive_panel",
+          "equipment": "standard_fender"
+        },
+        "appearance_seed": 700,
+        "mapping_id": "FenderUvA",
+        "part_history": [
+          "fender_fl_original"
+        ],
+        "event_history": [
+          "observed_fender_fl"
+        ]
+      },
+      {
+        "id": "engine",
+        "instance_id": "car42.engine",
+        "part_id": "engine_original",
+        "variant_id": "stock",
+        "state": {
+          "geometry": "intact",
+          "soil": "oily",
+          "coating": "oxidized",
+          "corrosion": "none",
+          "attachment": "secure",
+          "function": "misfiring",
+          "equipment": "stock_engine"
+        },
+        "appearance_seed": 701,
+        "mapping_id": "EngineUvA",
+        "part_history": [
+          "engine_original"
+        ],
+        "event_history": [
+          "observed_engine"
+        ]
+      },
+      {
+        "id": "wheel_fl",
+        "instance_id": "car42.wheel_fl",
+        "part_id": "wheel_fl_original",
+        "variant_id": "stock",
+        "state": {
+          "geometry": "round",
+          "soil": "road_dirt",
+          "coating": "scuffed",
+          "corrosion": "none",
+          "attachment": "secure",
+          "function": "rotating",
+          "equipment": "stock_wheel"
+        },
+        "appearance_seed": 702,
+        "mapping_id": "WheelUvA",
+        "part_history": [
+          "wheel_fl_original"
+        ],
+        "event_history": [
+          "observed_wheel_fl"
+        ]
+      }
+    ]
+  },
+  "source_state_sha256": "3370e7a428ec694e630c9cd86b8945cf4c45fd189894fd36e5cd7e6c7be60749",
+  "catalog": [
+    {
+      "component_id": "fender_fl",
+      "interface_id": "FenderMountA",
+      "states": {
+        "geometry": [
+          "dented",
+          "flared",
+          "straight"
+        ],
+        "soil": [
+          "clean",
+          "mud"
+        ],
+        "coating": [
+          "chipped_blue",
+          "factory_blue",
+          "primer",
+          "blue_repaint"
+        ],
+        "corrosion": [
+          "none",
+          "surface_rust",
+          "treated"
+        ],
+        "attachment": [
+          "hanging",
+          "secure"
+        ],
+        "function": [
+          "passive_panel"
+        ],
+        "equipment": [
+          "sport_fender",
+          "standard_fender"
+        ]
+      },
+      "depends_on": [],
+      "variants": [
+        {
+          "id": "steel_standard",
+          "interface_id": "FenderMountA",
+          "defaults": {
+            "geometry": "straight",
+            "soil": "clean",
+            "coating": "factory_blue",
+            "corrosion": "none",
+            "attachment": "secure",
+            "function": "passive_panel",
+            "equipment": "standard_fender"
+          },
+          "mapping_id": "FenderUvA",
+          "requires": {}
+        },
+        {
+          "id": "sport_flared",
+          "interface_id": "FenderMountA",
+          "defaults": {
+            "geometry": "flared",
+            "soil": "clean",
+            "coating": "primer",
+            "corrosion": "none",
+            "attachment": "secure",
+            "function": "passive_panel",
+            "equipment": "sport_fender"
+          },
+          "mapping_id": "FenderUvSport",
+          "requires": {
+            "wheel_fl": [
+              "wide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "component_id": "engine",
+      "interface_id": "EngineMountA",
+      "states": {
+        "geometry": [
+          "intact"
+        ],
+        "soil": [
+          "clean",
+          "oily"
+        ],
+        "coating": [
+          "factory_paint",
+          "oxidized"
+        ],
+        "corrosion": [
+          "none"
+        ],
+        "attachment": [
+          "secure"
+        ],
+        "function": [
+          "misfiring",
+          "running"
+        ],
+        "equipment": [
+          "stock_engine"
+        ]
+      },
+      "depends_on": [],
+      "variants": [
+        {
+          "id": "stock",
+          "interface_id": "EngineMountA",
+          "defaults": {
+            "geometry": "intact",
+            "soil": "clean",
+            "coating": "factory_paint",
+            "corrosion": "none",
+            "attachment": "secure",
+            "function": "running",
+            "equipment": "stock_engine"
+          },
+          "mapping_id": "EngineUvA",
+          "requires": {}
+        }
+      ]
+    },
+    {
+      "component_id": "wheel_fl",
+      "interface_id": "HubMountA",
+      "states": {
+        "geometry": [
+          "round"
+        ],
+        "soil": [
+          "clean",
+          "road_dirt"
+        ],
+        "coating": [
+          "scuffed",
+          "silver"
+        ],
+        "corrosion": [
+          "none"
+        ],
+        "attachment": [
+          "secure"
+        ],
+        "function": [
+          "rotating"
+        ],
+        "equipment": [
+          "stock_wheel",
+          "wide_wheel"
+        ]
+      },
+      "depends_on": [],
+      "variants": [
+        {
+          "id": "stock",
+          "interface_id": "HubMountA",
+          "defaults": {
+            "geometry": "round",
+            "soil": "clean",
+            "coating": "silver",
+            "corrosion": "none",
+            "attachment": "secure",
+            "function": "rotating",
+            "equipment": "stock_wheel"
+          },
+          "mapping_id": "WheelUvA",
+          "requires": {}
+        },
+        {
+          "id": "wide",
+          "interface_id": "HubMountA",
+          "defaults": {
+            "geometry": "round",
+            "soil": "clean",
+            "coating": "silver",
+            "corrosion": "none",
+            "attachment": "secure",
+            "function": "rotating",
+            "equipment": "wide_wheel"
+          },
+          "mapping_id": "WheelUvWide",
+          "requires": {}
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "reattached",
+      "parent": "source",
+      "parent_state_sha256": "3370e7a428ec694e630c9cd86b8945cf4c45fd189894fd36e5cd7e6c7be60749",
+      "operations": [
+        {
+          "id": "repair_fender_mounts",
+          "kind": "repair",
+          "component_id": "fender_fl",
+          "field": "attachment",
+          "from": "hanging",
+          "to": "secure"
+        }
+      ]
+    },
+    {
+      "id": "surface_refinished",
+      "parent": "reattached",
+      "parent_state_sha256": "fca6fd5374aea03ce66f5446217a024dc4932ca158da0745be6728bc3946de1d",
+      "operations": [
+        {
+          "id": "wash_fender",
+          "kind": "clean",
+          "component_id": "fender_fl",
+          "from": "mud",
+          "to": "clean"
+        },
+        {
+          "id": "treat_fender_rust",
+          "kind": "repair",
+          "component_id": "fender_fl",
+          "field": "corrosion",
+          "from": "surface_rust",
+          "to": "treated"
+        },
+        {
+          "id": "paint_fender",
+          "kind": "repaint",
+          "component_id": "fender_fl",
+          "from": "chipped_blue",
+          "to": "blue_repaint"
+        }
+      ]
+    },
+    {
+      "id": "reshape_original",
+      "parent": "surface_refinished",
+      "parent_state_sha256": "170a5a3be7640d41db0df922dfca7d29b7f93a73d5e379b3561df7cb6c255554",
+      "operations": [
+        {
+          "id": "reshape_fender",
+          "kind": "repair",
+          "component_id": "fender_fl",
+          "field": "geometry",
+          "from": "dented",
+          "to": "straight"
+        }
+      ]
+    },
+    {
+      "id": "replace_standard",
+      "parent": "surface_refinished",
+      "parent_state_sha256": "170a5a3be7640d41db0df922dfca7d29b7f93a73d5e379b3561df7cb6c255554",
+      "operations": [
+        {
+          "id": "install_standard_fender",
+          "kind": "replace",
+          "component_id": "fender_fl",
+          "from_part_id": "fender_fl_original",
+          "variant_id": "steel_standard",
+          "new_part_id": "fender_fl_replacement",
+          "reset": [
+            "geometry",
+            "soil",
+            "coating",
+            "corrosion",
+            "attachment",
+            "function",
+            "equipment",
+            "appearance_seed",
+            "mapping_id"
+          ],
+          "retain": [],
+          "appearance_seed": 801
+        }
+      ]
+    },
+    {
+      "id": "upgrade_package",
+      "parent": "replace_standard",
+      "parent_state_sha256": "b63d6f90ca111f8d0207c77e5f2386bffa9f22a21d0d7904f31645b64e3a97bc",
+      "operations": [
+        {
+          "id": "install_wide_wheel",
+          "kind": "upgrade",
+          "component_id": "wheel_fl",
+          "from_part_id": "wheel_fl_original",
+          "variant_id": "wide",
+          "new_part_id": "wheel_fl_wide",
+          "reset": [
+            "geometry",
+            "soil",
+            "coating",
+            "corrosion",
+            "attachment",
+            "function",
+            "equipment",
+            "appearance_seed",
+            "mapping_id"
+          ],
+          "retain": [],
+          "appearance_seed": 802
+        },
+        {
+          "id": "install_flared_fender",
+          "kind": "upgrade",
+          "component_id": "fender_fl",
+          "from_part_id": "fender_fl_replacement",
+          "variant_id": "sport_flared",
+          "new_part_id": "fender_fl_sport",
+          "reset": [
+            "geometry",
+            "soil",
+            "coating",
+            "corrosion",
+            "attachment",
+            "function",
+            "equipment",
+            "appearance_seed",
+            "mapping_id"
+          ],
+          "retain": [],
+          "appearance_seed": 803
+        }
+      ]
+    }
+  ]
+}

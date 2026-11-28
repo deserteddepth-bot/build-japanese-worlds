@@ -1,0 +1,481 @@
+{
+  "schema_version": "1.0",
+  "source_state": {
+    "project_id": "SyntheticFacadeRenovation",
+    "revision_id": "authored_worn_01",
+    "seed": 73,
+    "components": [
+      {
+        "id": "facade_patch",
+        "instance_id": "building07.facade_patch",
+        "part_id": "facade_patch_original",
+        "variant_id": "rendered",
+        "state": {
+          "geometry": "spalled",
+          "soil": "runoff_stains",
+          "coating": "peeling_beige",
+          "corrosion": "exposed_rebar",
+          "attachment": "integral",
+          "function": "leaking",
+          "equipment": "rendered_concrete"
+        },
+        "appearance_seed": 801,
+        "mapping_id": "PatchUvA",
+        "part_history": [
+          "facade_patch_original"
+        ],
+        "event_history": [
+          "authored_facade_patch"
+        ]
+      },
+      {
+        "id": "facade_neighbor",
+        "instance_id": "building07.facade_neighbor",
+        "part_id": "facade_neighbor_original",
+        "variant_id": "rendered",
+        "state": {
+          "geometry": "intact",
+          "soil": "aged_stains",
+          "coating": "faded_beige",
+          "corrosion": "none",
+          "attachment": "integral",
+          "function": "sealed",
+          "equipment": "rendered_concrete"
+        },
+        "appearance_seed": 802,
+        "mapping_id": "NeighborUvA",
+        "part_history": [
+          "facade_neighbor_original"
+        ],
+        "event_history": [
+          "authored_facade_neighbor"
+        ]
+      },
+      {
+        "id": "gutter",
+        "instance_id": "building07.gutter",
+        "part_id": "gutter_original",
+        "variant_id": "standard",
+        "state": {
+          "geometry": "bent",
+          "soil": "leaves_and_silt",
+          "coating": "chipped_paint",
+          "corrosion": "localized_rust",
+          "attachment": "loose",
+          "function": "blocked",
+          "equipment": "standard_gutter"
+        },
+        "appearance_seed": 803,
+        "mapping_id": "GutterUvA",
+        "part_history": [
+          "gutter_original"
+        ],
+        "event_history": [
+          "authored_gutter"
+        ]
+      },
+      {
+        "id": "window",
+        "instance_id": "building07.window",
+        "part_id": "window_original",
+        "variant_id": "standard",
+        "state": {
+          "geometry": "intact",
+          "soil": "dust",
+          "coating": "faded_finish",
+          "corrosion": "none",
+          "attachment": "secure",
+          "function": "sealed",
+          "equipment": "standard_window"
+        },
+        "appearance_seed": 804,
+        "mapping_id": "WindowUvA",
+        "part_history": [
+          "window_original"
+        ],
+        "event_history": [
+          "authored_window"
+        ]
+      }
+    ]
+  },
+  "source_state_sha256": "73c407a54b46f615759b24fd00562a091a36b8ab06604ec9de03b163018e3879",
+  "catalog": [
+    {
+      "component_id": "facade_patch",
+      "interface_id": "FacadeBayA",
+      "states": {
+        "geometry": [
+          "clad",
+          "intact",
+          "patched",
+          "spalled"
+        ],
+        "soil": [
+          "clean",
+          "runoff_stains"
+        ],
+        "coating": [
+          "factory_beige",
+          "matched_patch",
+          "peeling_beige"
+        ],
+        "corrosion": [
+          "exposed_rebar",
+          "none",
+          "treated"
+        ],
+        "attachment": [
+          "integral",
+          "secure"
+        ],
+        "function": [
+          "leaking",
+          "sealed"
+        ],
+        "equipment": [
+          "insulated_cladding",
+          "rendered_concrete"
+        ]
+      },
+      "depends_on": [
+        "gutter"
+      ],
+      "variants": [
+        {
+          "id": "rendered",
+          "interface_id": "FacadeBayA",
+          "defaults": {
+            "geometry": "intact",
+            "soil": "clean",
+            "coating": "factory_beige",
+            "corrosion": "none",
+            "attachment": "integral",
+            "function": "sealed",
+            "equipment": "rendered_concrete"
+          },
+          "mapping_id": "PatchUvA",
+          "requires": {}
+        },
+        {
+          "id": "insulated",
+          "interface_id": "FacadeBayA",
+          "defaults": {
+            "geometry": "clad",
+            "soil": "clean",
+            "coating": "factory_beige",
+            "corrosion": "none",
+            "attachment": "secure",
+            "function": "sealed",
+            "equipment": "insulated_cladding"
+          },
+          "mapping_id": "PatchUvClad",
+          "requires": {
+            "window": [
+              "deep"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "component_id": "facade_neighbor",
+      "interface_id": "NeighborBayA",
+      "states": {
+        "geometry": [
+          "intact"
+        ],
+        "soil": [
+          "aged_stains"
+        ],
+        "coating": [
+          "faded_beige"
+        ],
+        "corrosion": [
+          "none"
+        ],
+        "attachment": [
+          "integral"
+        ],
+        "function": [
+          "sealed"
+        ],
+        "equipment": [
+          "rendered_concrete"
+        ]
+      },
+      "depends_on": [],
+      "variants": [
+        {
+          "id": "rendered",
+          "interface_id": "NeighborBayA",
+          "defaults": {
+            "geometry": "intact",
+            "soil": "aged_stains",
+            "coating": "faded_beige",
+            "corrosion": "none",
+            "attachment": "integral",
+            "function": "sealed",
+            "equipment": "rendered_concrete"
+          },
+          "mapping_id": "NeighborUvA",
+          "requires": {}
+        }
+      ]
+    },
+    {
+      "component_id": "gutter",
+      "interface_id": "GutterMountA",
+      "states": {
+        "geometry": [
+          "bent",
+          "straight"
+        ],
+        "soil": [
+          "clear",
+          "leaves_and_silt"
+        ],
+        "coating": [
+          "chipped_paint",
+          "factory_paint"
+        ],
+        "corrosion": [
+          "localized_rust",
+          "none"
+        ],
+        "attachment": [
+          "loose",
+          "secure"
+        ],
+        "function": [
+          "blocked",
+          "draining"
+        ],
+        "equipment": [
+          "standard_gutter"
+        ]
+      },
+      "depends_on": [],
+      "variants": [
+        {
+          "id": "standard",
+          "interface_id": "GutterMountA",
+          "defaults": {
+            "geometry": "straight",
+            "soil": "clear",
+            "coating": "factory_paint",
+            "corrosion": "none",
+            "attachment": "secure",
+            "function": "draining",
+            "equipment": "standard_gutter"
+          },
+          "mapping_id": "GutterUvA",
+          "requires": {}
+        }
+      ]
+    },
+    {
+      "component_id": "window",
+      "interface_id": "WindowOpeningA",
+      "states": {
+        "geometry": [
+          "deep_reveal",
+          "intact"
+        ],
+        "soil": [
+          "clean",
+          "dust"
+        ],
+        "coating": [
+          "factory_finish",
+          "faded_finish"
+        ],
+        "corrosion": [
+          "none"
+        ],
+        "attachment": [
+          "secure"
+        ],
+        "function": [
+          "sealed"
+        ],
+        "equipment": [
+          "deep_reveal_window",
+          "standard_window"
+        ]
+      },
+      "depends_on": [
+        "facade_patch"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "interface_id": "WindowOpeningA",
+          "defaults": {
+            "geometry": "intact",
+            "soil": "clean",
+            "coating": "factory_finish",
+            "corrosion": "none",
+            "attachment": "secure",
+            "function": "sealed",
+            "equipment": "standard_window"
+          },
+          "mapping_id": "WindowUvA",
+          "requires": {}
+        },
+        {
+          "id": "deep",
+          "interface_id": "WindowOpeningA",
+          "defaults": {
+            "geometry": "deep_reveal",
+            "soil": "clean",
+            "coating": "factory_finish",
+            "corrosion": "none",
+            "attachment": "secure",
+            "function": "sealed",
+            "equipment": "deep_reveal_window"
+          },
+          "mapping_id": "WindowUvDeep",
+          "requires": {
+            "facade_patch": [
+              "insulated"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "drain_maintained",
+      "parent": "source",
+      "parent_state_sha256": "73c407a54b46f615759b24fd00562a091a36b8ab06604ec9de03b163018e3879",
+      "operations": [
+        {
+          "id": "clear_gutter",
+          "kind": "clean",
+          "component_id": "gutter",
+          "from": "leaves_and_silt",
+          "to": "clear"
+        },
+        {
+          "id": "reattach_gutter",
+          "kind": "repair",
+          "component_id": "gutter",
+          "from": "loose",
+          "to": "secure",
+          "field": "attachment"
+        },
+        {
+          "id": "restore_drain_function",
+          "kind": "repair",
+          "component_id": "gutter",
+          "from": "blocked",
+          "to": "draining",
+          "field": "function"
+        }
+      ]
+    },
+    {
+      "id": "patch_washed",
+      "parent": "drain_maintained",
+      "parent_state_sha256": "b9140b191b880b960f07c938417b695be8282aee435f39e0882709328af3dc51",
+      "operations": [
+        {
+          "id": "wash_patch",
+          "kind": "clean",
+          "component_id": "facade_patch",
+          "from": "runoff_stains",
+          "to": "clean"
+        }
+      ]
+    },
+    {
+      "id": "patch_repaired",
+      "parent": "patch_washed",
+      "parent_state_sha256": "661ba468f60bbafde2367e9368101dca55ea9bdb29a6209c6f4cec25e83e53e1",
+      "operations": [
+        {
+          "id": "treat_patch_rebar",
+          "kind": "repair",
+          "component_id": "facade_patch",
+          "from": "exposed_rebar",
+          "to": "treated",
+          "field": "corrosion"
+        },
+        {
+          "id": "rebuild_patch",
+          "kind": "repair",
+          "component_id": "facade_patch",
+          "from": "spalled",
+          "to": "patched",
+          "field": "geometry"
+        },
+        {
+          "id": "recoat_patch",
+          "kind": "repaint",
+          "component_id": "facade_patch",
+          "from": "peeling_beige",
+          "to": "matched_patch"
+        },
+        {
+          "id": "restore_patch_envelope",
+          "kind": "repair",
+          "component_id": "facade_patch",
+          "from": "leaking",
+          "to": "sealed",
+          "field": "function"
+        }
+      ]
+    },
+    {
+      "id": "cladding_upgrade",
+      "parent": "patch_washed",
+      "parent_state_sha256": "661ba468f60bbafde2367e9368101dca55ea9bdb29a6209c6f4cec25e83e53e1",
+      "operations": [
+        {
+          "id": "install_cladding",
+          "kind": "upgrade",
+          "component_id": "facade_patch",
+          "from_part_id": "facade_patch_original",
+          "variant_id": "insulated",
+          "new_part_id": "facade_cladding_new",
+          "reset": [
+            "geometry",
+            "soil",
+            "coating",
+            "corrosion",
+            "attachment",
+            "function",
+            "equipment",
+            "appearance_seed",
+            "mapping_id"
+          ],
+          "retain": [],
+          "appearance_seed": 901
+        },
+        {
+          "id": "install_deep_window",
+          "kind": "upgrade",
+          "component_id": "window",
+          "from_part_id": "window_original",
+          "variant_id": "deep",
+          "new_part_id": "window_deep_new",
+          "reset": [
+            "geometry",
+            "soil",
+            "coating",
+            "corrosion",
+            "attachment",
+            "function",
+            "equipment",
+            "appearance_seed",
+            "mapping_id"
+          ],
+          "retain": [],
+          "appearance_seed": 902
+        }
+      ]
+    }
+  ]
+}

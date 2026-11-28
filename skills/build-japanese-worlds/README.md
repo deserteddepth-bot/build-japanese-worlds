@@ -6,6 +6,8 @@ This skill was developed to address the practical problems we encountered when u
 
 It gives the agent a repeatable process for researching references, making spatial assumptions explicit, building connected architectural systems, measuring geometry, inspecting renders, and correcting the result. The package combines that workflow with executable geometry checks, conditional camera fitting, dependency tracking, and a parameterized facade study. It now adds sampled road-view inspection, deterministic architectural detail plans, and an Unreal candidate adapter for supplied assets, supported by guides for physical materials, night lighting, inhabited windows, and plausible vegetation.
 
+Material research and condition progression extend that workflow to the same building across maintenance, partial repair and renovation. The agent identifies substrates and finishes, preserves bounded repair history, and validates declared transitions without resetting unrelated geometry, surface marks or room use. Read the [suite analysis](../../docs/materials-and-progression.md), [material research](references/material-research.md), and [architectural progression](references/architectural-condition-progression.md).
+
 **Japanese architecture is the starting specialization. The underlying method can be adapted to other architectural traditions.** Give the complete package to your preferred AI agent, supply relevant references, and ask it to research the target architecture and adapt the regional assumptions. Automated modeling requires an agent with file access, Blender execution, and image-inspection tools; the adaptation process is explained below.
 
 The focus is buildings, roads, elevated passages, facades, drainage, services, and urban surroundings. Vehicle and character modeling are outside its scope.
@@ -70,6 +72,8 @@ An agent that only reads text can help prepare an adapted skill and project brie
 | [SKILL.md](SKILL.md) | Main agent workflow and routing into the specialist guides |
 | [Architecture](references/architecture.md) and [visual craft](references/visual-craft.md) | Reference analysis, spatial relationships, assemblies, local identity, and useful inspection views |
 | [Materials](references/materials.md) | PBR intake, physical scale, fading, corrosion, deposits, wetness, and stable mapping |
+| [Material research](references/material-research.md) and [condition progression](references/architectural-condition-progression.md) | Substrate/finish evidence, material-specific deterioration, local repairs, replacements and coherent renovation variants |
+| [Condition contract](references/condition-progression-contract.md) and [runtime binding](references/condition-runtime.md) | Bounded declared-state planner, persistent identities/history, per-instance state and actual runtime acceptance |
 | [Urban detail](references/urban-detail.md) and [road visibility](references/road-visibility.md) | Reference obligations, road-facing construction, inhabited rooms, supported vegetation, and a read-only Blender camera-sample survey |
 | [Detail manifest](references/detail-manifest.md) | Deterministic variant and material selection in supplied slots, shared room states, fixed references, stable identities, and explicit omissions |
 | [Unreal finishing](references/unreal-worldbuilding.md) and [candidate adapter](references/unreal-adapter.md) | Target-engine material/lighting workflow and a bounded script that creates new actors and material instances from existing assets |
@@ -111,6 +115,7 @@ Blender-facing tools run inside Blender. The host tools run in ordinary Python. 
 | `build_facade_study.py` | Blender Python; creates a new candidate file |
 | `dependency_graph.py` | Host Python standard library |
 | `detail_manifest.py` | Host Python standard library; plans supplied detail variants |
+| `condition_progression.py` | Host Python standard library; validates declared condition transitions and compatible variants |
 | `unreal_detail_apply.py` | Host Python for schema validation; Unreal Editor Python for live preflight and candidate application |
 | `evidence_tools.py` | Host Python; Pillow additionally required for image-mask comparison |
 | `camera_fit.py` | Host Python with NumPy and SciPy |
@@ -181,9 +186,11 @@ python tests/test_dependency_graph.py
 python tests/test_evidence_tools.py
 python tests/test_detail_manifest.py
 python tests/test_unreal_detail_apply.py
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_condition_progression.py
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/condition_progression.py validate --input assets/condition-progression.example.json
 ```
 
-These suites cover **25 dependency scenarios**, **22 evidence scenarios**, **26 detail-planning scenarios**, and **24 Unreal adapter host/mock scenarios**. They create temporary fixtures and can be repeated without placing generated reports in the checkout. The evidence suite requires Pillow; these four suites require neither Blender nor Unreal. An injected fake engine is explicitly reported as mock evidence and cannot serve as a real Editor preflight.
+The first four suites cover **25 dependency scenarios**, **22 evidence scenarios**, **26 detail-planning scenarios**, and **24 Unreal adapter host/mock scenarios**. The condition suite adds **18 shared contract tests**, with a separate four-transition facade/gutter/window example. They create temporary fixtures and can be repeated without placing generated reports in the checkout. The evidence suite requires Pillow; these host suites require neither Blender nor Unreal. An injected fake engine is explicitly reported as mock evidence and cannot serve as a real Editor preflight. Condition plans leave actual scene/runtime readiness unverified.
 
 The sampled-route suite runs inside a fresh background Blender process:
 

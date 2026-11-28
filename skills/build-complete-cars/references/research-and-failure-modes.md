@@ -24,6 +24,12 @@ The remaining mechanisms below follow from project observability, graphics, geom
 | Python completed but the intended scene did not change | Wrong Blender context, saved file versus unsaved session, unsupported API, stale report or partial execution | Observe actual tool/file/scene state, require a fresh operation result, inspect the modified candidate and reopen saved outputs. See [agent operations](agent-operations.md). |
 | The same defect returns after a local edit | Shared meshes/materials, modifier dependencies, unstable names or global rebuilds changed accepted work | Keep stable component/anchor identities, scoped ownership and dependency-based evidence invalidation. |
 | Great still, broken playable asset | Runtime skinning, collision, materials, camera, LOD, damage or performance were never tested | Run the real target with the actual camera and configuration. A Blender render cannot pass an unavailable engine gate. |
+| Every old surface gets the same orange rust | Color matching replaced substrate, coating and failure research | Identify the part's actual material stack and likely process; use [vehicle material research](vehicle-material-research.md) and a representative specimen. |
+| Repaint straightens a dent or repairs the engine | All condition was derived from one health or restoration slider | Separate geometry, soil, coating, corrosion, attachment, function and equipment; review the exact scope of every event. See [condition progression](vehicle-condition-progression.md). |
+| A hanging panel looks convincing only while stationary | Appearance was authored without receiving geometry, mounts, permitted motion or collision | Construct the exposed assembly and verify actual required motion/contact; distinguish an authored pose from simulated breakage. |
+| A repair changes untouched panels or another car | A global/shared parameter, reseeded generator or rebake changed more than the intended part | Bind per-instance condition and stable spatial history; compare protected regions and another instance before accepting the transition. See [condition runtime](condition-runtime.md). |
+| Damage drifts across the surface after motion or reimport | Mapping, projection, topology or material-slot identity changed without a transfer rule | Track persistent event anchors and their dependencies; test actual movement and reimport or invalidate affected marks explicitly. |
+| Replacement looks right but handling or saves break | Old collision/mass/function remained, or the new part's identity/history was never persisted | Record installed versus removed ownership, compatible interfaces and runtime reconstruction; verify actual mass/collision and fresh-session restore where required. |
 
 ## Research by decision, not by image count
 
@@ -41,6 +47,6 @@ Record the largest visible or functional defects, propose competing causes, choo
 
 ## What this package can establish
 
-The bundled tools can inspect declared current Blender objects/anchors, fit a camera conditionally to supplied landmarks, check declared sampled linkage constraints, aggregate declared masses, and check the completeness/freshness of evidence records. None independently proves photographic fidelity, real engineering correctness, structural crash behavior or a completed game integration.
+The bundled tools can inspect declared current Blender objects/anchors, fit a camera conditionally to supplied landmarks, check declared sampled linkage constraints, aggregate declared masses, validate bounded declared condition transitions, and check the completeness/freshness of evidence records. None independently proves photographic fidelity, physical truth of condition labels, real engineering correctness, structural crash behavior or a completed game integration.
 
 Use their exact scopes to support the modeling loop. Construct real project geometry, view real renders and test real target behavior. A success flag from a narrow helper must never become a broader claim merely because several agents agree with it.

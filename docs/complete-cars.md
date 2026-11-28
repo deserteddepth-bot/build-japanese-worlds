@@ -1,6 +1,6 @@
 # Complete Car Modeling
 
-Matterwright's [`build-complete-cars`](../skills/build-complete-cars/SKILL.md) skill guides an AI assistant through building, refining and inspecting a complete vehicle in Blender. It works from photographs, dimensions, diagrams or an existing scene, with explicit handling of missing information and fictional designs. The package contains modeling instructions, technical guides, five focused Python helpers and synthetic examples. Actual vehicle geometry is constructed and reviewed within the project.
+Matterwright's [`build-complete-cars`](../skills/build-complete-cars/SKILL.md) skill guides an AI assistant through building, refining and inspecting a complete vehicle in Blender. It works from photographs, dimensions, diagrams or an existing scene, with explicit handling of missing information and fictional designs. The package contains modeling instructions, technical guides, six focused Python helpers and synthetic examples. Actual vehicle geometry is constructed and reviewed within the project.
 
 Choose the intended result at the start: `visual_complete`, `articulated`, `game_rigid` or `game_soft_body`. Each profile changes the evidence needed for acceptance, including required views, moving assemblies and destination-runtime behavior.
 
@@ -22,7 +22,15 @@ Components receive stable identities, local frames, attachment rules, material o
 
 The [quality gates](../skills/build-complete-cars/references/quality-gates.md) progress from identity and packaging through surfaces, complete assemblies, appearance, articulation, target behavior and reopened delivery. Actual images and observations accompany numerical reports. A successful helper run supports only its documented check.
 
-## Five focused helpers
+## Researched materials and persistent progression
+
+The [material research guide](../skills/build-complete-cars/references/vehicle-material-research.md) connects a part's identity to substrate, manufactured finish, coating layers, failure mechanism, acquired texture maps and actual rendered evidence. Painted steel, aluminum, plastic, rubber, glazing and concealed surfaces receive their own researched treatment. Stable masks and metric feature scale preserve appearance through edits and movement.
+
+The [condition progression guide](../skills/build-complete-cars/references/vehicle-condition-progression.md) develops the same vehicle through wrecked, stabilized, mechanically repaired, panel-repaired, refinished and optionally upgraded configurations. Geometry, soil, coating, corrosion, attachment, function and equipment remain separate. A hanging fender has a receiving assembly, surviving mounts, exposed backside, movement authority and relevant collision. Replacing it creates a new part identity while preserving unaffected vehicle history.
+
+The [shared runtime guide](../skills/build-complete-cars/references/condition-runtime.md) covers per-instance material state, persistent versus transient effects, mesh/attachment/function bindings, candidate application, save/load, reimport and actual target verification. These guides do not supply a finished repair system. See the [suite analysis](materials-and-progression.md) for the implementation boundaries and worked examples.
+
+## Six focused helpers
 
 | Helper | What it checks |
 |---|---|
@@ -31,6 +39,7 @@ The [quality gates](../skills/build-complete-cars/references/quality-gates.md) p
 | [`vehicle_motion_check.py`](../skills/build-complete-cars/scripts/vehicle_motion_check.py) | Checks declared link lengths, sliding ranges and frame-relative anchors across supplied pose samples. It does not solve a linkage or prove continuous clearance. See [motion constraints](../skills/build-complete-cars/references/motion-constraints.md). |
 | [`vehicle_mass_properties.py`](../skills/build-complete-cars/scripts/vehicle_mass_properties.py) | Aggregates supplied disjoint masses, centers and optional inertias. Missing inertia stays incomplete; the report does not configure a physics engine. See [mass properties](../skills/build-complete-cars/references/mass-properties.md). |
 | [`vehicle_evidence_gate.py`](../skills/build-complete-cars/scripts/vehicle_evidence_gate.py) | Checks required records, revisions, dependency bindings, artifact hashes and supported numerical criteria. `records_complete` describes those records, without authenticating their producers or judging the asset's visual and physical truth. |
+| [`condition_progression.py`](../skills/build-complete-cars/scripts/condition_progression.py) | Validates declared source/parent snapshots, narrow condition operations, part/event history, branch isolation and declared variant/interface compatibility. It produces proposed snapshots and unverified obligations, without observing or changing a scene. See the [contract](../skills/build-complete-cars/references/condition-progression-contract.md). |
 
 ## Soft-body preparation and game handoff
 
@@ -47,6 +56,7 @@ The package's validation separates host calculations from actual Blender executi
 | [Evidence gate](../skills/build-complete-cars/tests/test_vehicle_evidence_gate.py) | 26 unit tests | Record requirements, freshness, artifact bindings and failure handling |
 | [Mass properties](../skills/build-complete-cars/tests/test_vehicle_mass_properties.py) | 14 unit tests | Synthetic mass and inertia cases, ownership and input/output handling |
 | [Motion constraints](../skills/build-complete-cars/tests/test_vehicle_motion_check.py) | 23 unit tests | Synthetic sampled constraints, missing observations and preservation checks |
+| [Condition progression](../skills/build-complete-cars/tests/test_condition_progression.py) | 18 unit tests | Scoped operations, stale snapshots, branches, replacement history, compatibility, dependency invalidation and exclusive output |
 | [Blender audit](../skills/build-complete-cars/tests/test_blender_vehicle_audit.py) | 23 unit tests in Blender 4.3.2 | Actual Blender observations of disposable synthetic fixtures |
 | [Camera fitting](../skills/build-complete-cars/tests/test_camera_fit.py) | 19 regression scenarios | Synthetic projection, outliers, invalid inputs and output preservation |
 
@@ -59,6 +69,8 @@ cd skills/build-complete-cars
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_vehicle_evidence_gate.py
 PYTHONDONTWRITEBYTECODE=1 python3 tests/test_vehicle_mass_properties.py
 PYTHONDONTWRITEBYTECODE=1 python3 tests/test_vehicle_motion_check.py
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_condition_progression.py
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/condition_progression.py validate --input assets/condition-progression.example.json
 PYTHONDONTWRITEBYTECODE=1 python3 tests/test_camera_fit.py
 PYTHONDONTWRITEBYTECODE=1 blender --background --factory-startup --python-exit-code 1 \
   --python tests/test_blender_vehicle_audit.py

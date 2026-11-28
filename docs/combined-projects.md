@@ -31,6 +31,14 @@ Assign ownership by resource and field. Blender may own mesh topology, UVs, atta
 
 Identify shared textures, materials and node groups before editing them. A vehicle paint revision must not alter roadside props through a shared mutable resource. Retain reference provenance and distribution permissions for any transferred assets. Follow the [environment handoff guide](../skills/build-japanese-worlds/references/unreal-worldbuilding.md) for ownership and representative reimport checks.
 
+## Share condition rules while keeping specialist meaning
+
+Use the [material and progression workflow](materials-and-progression.md) when cars or buildings change through the game. Both packages carry identical copies of the bounded condition planner and its contract, so either remains independently installable. Keep material research and assembly-specific repairs in their specialist guides. A slot, installed part, condition snapshot and event have stable project identities; a scene material or mesh name alone is insufficient.
+
+Separate persistent repairs and upgrades from shared weather, time of day and current lighting. Global wetness can affect both domains; repainting one fender must not reset another car or a facade. Record how runtime impacts and authored workshop/renovation states combine, and verify the real state-to-asset bindings.
+
+An installation can invalidate interfaces across the domains. A wider vehicle package or loose panel changes the relevant road/passage and collision review; new roadside construction can change vehicle visibility and illumination. Carry the affected envelope and condition revision in the exchange. Plan consistency does not prove fit, physical behavior, material fidelity or saved-game reconstruction.
+
 ## Exchange bounded candidates
 
 Each exchange should contain the changed collection or assets, base revision, operation ID, source hashes, units/frame, dependency list, intended changes, protected resources and relevant observations. Include the required external material files and an explicit placement transform. Export only the agreed scope.

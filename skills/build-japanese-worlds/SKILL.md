@@ -1,6 +1,6 @@
 ---
 name: build-japanese-worlds
-description: Build, refine, and verify architectural environments in Blender and detail supplied assets in Unreal Engine from references, existing roads, or scenes. Use for Japanese districts and other researched traditions, roadside facades, tunnels, PBR surfaces, fading, corrosion, night lighting, lit or dark building interiors, hanging vegetation, scoped revisions, and engine preparation. Includes construction guides, sampled road visibility, correlated detail plans, a guarded Unreal candidate adapter, Blender observation, conditional camera fitting, supplied-volume clearance, and dependency-aware evidence. Excludes vehicle and character modeling.
+description: Build, refine, and verify architectural environments in Blender and detail supplied assets in Unreal Engine from references, existing roads, or scenes. Use for Japanese districts and other researched traditions, roadside facades, tunnels, researched PBR surfaces, weathering, repair and renovation progression, night lighting, building interiors, hanging vegetation, scoped revisions, and engine preparation. Includes construction and material guides, condition-transition planning, sampled road visibility, correlated detail plans, a guarded Unreal candidate adapter, Blender observation, conditional camera fitting, supplied-volume clearance, and dependency-aware evidence. Excludes vehicle and character modeling.
 ---
 
 # Japanese Architectural Worldbuilding
@@ -23,6 +23,10 @@ Read the relevant guide before its phase. Do not load every specialist guide for
 | Checking an authored passage volume | [Clearance](references/clearance.md) and `scripts/blender_clearance.py`; prove route coverage separately |
 | Reusable building operations or a first construction fragment | [Procedural contracts](references/procedural-contracts.md), [assembly study](references/assembly-study.md) |
 | Material creation or local appearance change | [Materials](references/materials.md), verification, and the relevant execution rules |
+| Identify a substrate, finish, deterioration process or texture source | [Material research](references/material-research.md) |
+| Plan abandonment, maintenance, repairs or renovation stages | [Architectural condition progression](references/architectural-condition-progression.md) |
+| Validate declared condition transitions and branch compatibility | [Condition progression contract](references/condition-progression-contract.md) and `scripts/condition_progression.py` |
+| Preserve condition across asset variants, runtime changes and saves | [Condition runtime](references/condition-runtime.md) |
 | Roadside detail, room variation, services, or hanging vegetation | [Urban detail](references/urban-detail.md); preserve reference-fixed features before generating variation |
 | Allocating detail from the player's camera route | [Road visibility](references/road-visibility.md) and `scripts/blender_route_visibility.py` where its scope fits |
 | Repeatable choices for supplied assets and attachment slots | [Detail manifest](references/detail-manifest.md) and `scripts/detail_manifest.py` |
@@ -82,6 +86,8 @@ Assign persistent project identities to managed assemblies, objects, and relevan
 
 Store the dependency graph explicitly enough to answer what changes after an edit. Include geometry, UV/mapping frames, masks, images, shared node groups, cameras, exports, and checks. Invalidate affected evidence after a dependency changes; preserve unrelated evidence with an explicit compatibility record.
 
+For condition progression, preserve assembly/part identities and accepted repair events. Keep the condition record separate from occupancy, current weather and lighting schedules. Use the separate [condition example](assets/condition-progression.example.json) only as an authored planning structure. Bind actual project masks, material sources, geometry variants and observations separately; a declared condition label is not scene evidence.
+
 Use the declared-graph helper when selective reuse matters. Its snapshots recompute only declared file/value dependencies. Observe relevant live state first; a stale probe or omitted texture remains uncovered. Include `dependency_snapshot` in a gate contract when current declared inputs must be rechecked instead of trusting an old context digest.
 
 Choose further information by its effect on a consequential decision. A measured width or side view can be more useful than many mood images. Continue with an editable assumption when additional evidence would not materially change the result.
@@ -119,6 +125,10 @@ Treat visual structural logic as architectural representation. Do not infer engi
 Apply [materials.md](references/materials.md) for asset intake, map interpretation, metric scale, surface recipes, wetness, and diagnostic lighting. Prefer documented captured bases for prominent surfaces; inspect actual map quality and reuse rights.
 
 Separate base material, manufactured structure, broad variation, local history, and current wet state. Give weathering a cause and origin. Distinguish fading, dirt, coating damage, exposed substrate, corrosion, and moisture.
+
+Follow material-research.md to establish substrate, finish, exposure and plausible deterioration before selecting textures. Approve actual source maps and a representative assembly specimen; do not infer a universal rust, crack or age treatment from a color photograph. Use architectural-condition-progression.md for partial repairs, replacements and renovations. Cleaning must preserve uncorrected cracks and coating loss; repainting does not rebuild missing construction or establish working services. Vegetation removal retains or explicitly repairs relevant attachment and moisture traces.
+
+Preserve unaffected regions through every accepted transition. Use the condition planner only for its declared state labels, operation scopes, parent snapshots and variant interfaces. It does not generate masks, observe a building or mutate Blender/Unreal. Apply the richer project plan through condition-runtime.md and the existing scoped-candidate workflow. Keep actual spatial repair regions and material histories outside the helper schema, linked by component identity. The supplied-detail Unreal adapter remains a separate bounded candidate-placement tool, not a runtime renovation system.
 
 Keep all channels aligned, with correct color/data interpretation and a tested normal convention. Preserve material feature size when changing resolution. Use geometry for required silhouette, contact, and parallax; use surface detail where appropriate to the target camera.
 

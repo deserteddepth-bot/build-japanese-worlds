@@ -143,6 +143,20 @@ All tasks need G0 and G6 at appropriate scale. A local correction can reuse unch
 
 A stage is ready only when every applicable required check has fresh, admissible evidence and passes. Accept `not_applicable` only where the gate contract permits it. A failed, blocked, unverified, stale, or missing required check keeps the stage not ready. Do not let cosmetic improvements compensate for a hard failure.
 
+### Conditional requirements for maintenance and renovation
+
+When abandonment, maintenance history, staged renovation or runtime condition changes are requested, add explicit required checks to the gate contract. Use [architectural-condition-progression.md](architectural-condition-progression.md), [material-research.md](material-research.md) and [condition-runtime.md](condition-runtime.md).
+
+| Gate scope | Additional acceptance requirement |
+|---|---|
+| G0–G1 | Define source and target condition, affected assemblies/regions, observed versus authored history, permitted operations and protected state. Keep occupancy, weather and service function independent from facade appearance. |
+| G2 | Prove one actual assembly through a relevant local transition. Inspect substrate/coating identity, repair boundaries, geometric depth, stable masks and retained adjacent history in neutral and intended lighting. |
+| G3–G4 | Compare intermediate and final states from fixed route views. Verify that cleaning does not heal cracks, repainting does not replace missing construction, and partial repairs leave unrelated regions unchanged. Include exposed receivers, removed vegetation traces and changed attachment/clearance where relevant. |
+| G5 | Apply and inspect actual target state changes; verify per-instance isolation, required collision/service changes, streamed textures and route performance. Runtime persistence and renovation behavior need actual engine execution when requested. |
+| G6 | Reopen and, where applicable, save/load and reimport. Preserve assembly/part identities, masks, history, occupancy and engine overrides according to their owners; report unresolved runtime checks. |
+
+Include current condition/catalog snapshots, transition plan, actual material/mapping dependencies and relevant runtime state in evidence bindings. The bounded condition planner validates supplied state labels and transitions. It cannot observe a building, identify a real failure mechanism or prove that a repaired facade and its services work.
+
 ## 7. Independent review and expansion
 
 Give reviewers the original brief, source references, locked rubric, and immutable captures. Withhold the builder's explanation and preferred candidate. Randomize A/B order, permit ties or insufficient evidence, and require localized observations supporting each preference. Review hard constraints separately. Shared-model agreement is not independent physical evidence.

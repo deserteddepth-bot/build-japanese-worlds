@@ -2,6 +2,8 @@
 
 Use this guide to carry accepted architecture into an Unreal project and finish its road-facing materials, rooms, lighting, services, and vegetation. Apply [urban-detail.md](urban-detail.md) for artistic decisions and [runtime.md](runtime.md) for evidence handling. The workflow is detailed guidance; the bundled adapter is a narrow candidate creator. This package has not been validated in an actual Unreal runtime and supplies no ready-import city kit or Blender-to-Unreal renderer equivalence.
 
+For buildings that change condition during play or across authored stages, also use [architectural-condition-progression.md](architectural-condition-progression.md) and [condition-runtime.md](condition-runtime.md). Keep per-building repairs separate from global weather and room schedules. The condition planner validates declarations; the supplied-detail adapter creates separate candidates. Neither implements runtime renovation, persistent damage or SaveGame reconstruction.
+
 ## Contents
 
 1. [Observe the project and assign ownership](#1-observe-the-project-and-assign-ownership)

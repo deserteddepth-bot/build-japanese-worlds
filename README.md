@@ -37,11 +37,21 @@ For a car driving through a built environment, read [Combined world and vehicle 
 | Components look plausible but do not form a coherent assembly | Define hosts, interfaces, connections, movement, and dependencies before fine detail. |
 | Fine texture hides weak construction or body surfaces | Inspect silhouette, sections, depth, neutral lighting, and revealing reflections before accepting detail. |
 | Random wear, windows, or material variation look arbitrary | Use reference constraints, physical feature scale, stable identities, and plausible use or maintenance history. |
+| Every old material receives the same damage treatment | Research substrate, finish, exposure and failure mechanism, then prove an appropriate material specimen and actual texture maps. |
+| Repairs change the whole asset or erase unrelated history | Track geometry, soil, coating, corrosion, attachment, function and equipment independently; validate scoped transitions and preserve unaffected components. |
 | A model works only at rest | Observe required motion states, measure supported constraints, and separately inspect collision and continuous-motion risks. |
 | A local edit breaks accepted work | Preserve scoped candidates, track dependencies, and refresh only affected evidence. |
 | An export is described as a working game asset | Verify actual import, materials, rigging, collision, persistence, and requested runtime behavior in the target. |
 
 The workflows support coherent completion from incomplete references. Exact hidden geometry still requires appropriate evidence. A passing script does not establish visual quality, real mechanical performance, or whole-project readiness.
+
+## Materials, damage and progression
+
+Both skills now include material research and persistent condition workflows. A wrecked car can retain its dents while its mounts are repaired, receive a replacement panel with its own history, or gain a compatible equipment package while the cabin remains worn. A building can receive a local facade repair while adjacent surfaces, room occupancy and older runoff marks remain unchanged.
+
+Read the [materials and progression analysis](docs/materials-and-progression.md) for the gaps addressed, the shared state model, practical car/building examples and remaining implementation boundaries. The [car progression guide](skills/build-complete-cars/references/vehicle-condition-progression.md) covers hanging panels, repairs, replacement identities and upgrades. The [architectural progression guide](skills/build-japanese-worlds/references/architectural-condition-progression.md) covers maintenance, partial repair and renovation.
+
+Each package contains its own copy of the same bounded condition planner. It validates supplied state snapshots, operation scopes, branch lineage and declared variant compatibility, then lists checks still required. It neither creates textures nor applies a repair in Blender or Unreal. Its report deliberately leaves actual asset/runtime readiness unverified.
 
 ## Installation
 
@@ -107,13 +117,25 @@ Use one canonical scene writer and verify the combined result in the actual
 target engine, including camera, contact, lighting and required damage behavior.
 ```
 
+### A car that changes through the game
+
+```text
+Use $build-complete-cars to develop this same vehicle from a damaged starting
+state through scoped workshop repairs and optional upgrades. Research each
+prominent part's substrate, finish and damage. Include the hanging fender's
+backside, receiving mounts, required motion and collision representation.
+Keep washing, refinishing, geometry repair, attachment repair and mechanical
+function separate. Preserve retained parts and their surface history, validate
+the declared transition plan, and prove actual target behavior before acceptance.
+```
+
 ## Tools, requirements, and validation
 
 The worldbuilding package includes Blender observation, supplied-volume clearance, sampled route visibility, a facade generator, camera fitting, dependency/evidence checks, deterministic detail planning, and a bounded Unreal candidate adapter for supplied assets. Its [runtime table and test commands](skills/build-japanese-worlds/README.md#runtime-requirements) document their individual scope.
 
-The car package adds current-pose Blender observations, sampled linkage checks, supplied mass/CG/inertia aggregation, conditional camera fitting, and evidence-ledger validation. Its [complete-car guide](docs/complete-cars.md) describes the tools and commands. Camera fitting requires NumPy and SciPy; most other car host helpers use Python's standard library. [Car requirements](skills/build-complete-cars/requirements.txt) and [worldbuilding requirements](skills/build-japanese-worlds/requirements.txt) record tested host dependencies. Blender-facing scripts run inside Blender.
+The car package adds current-pose Blender observations, sampled linkage checks, supplied mass/CG/inertia aggregation, conditional camera fitting, and evidence-ledger validation. Both packages also contain the standard-library condition planner. The [complete-car guide](docs/complete-cars.md) describes its six tools and commands. Camera fitting requires NumPy and SciPy; most other car host helpers use Python's standard library. [Car requirements](skills/build-complete-cars/requirements.txt) and [worldbuilding requirements](skills/build-japanese-worlds/requirements.txt) record tested host dependencies. Blender-facing scripts run inside Blender.
 
-Published development coverage includes 97 architecture host scenarios, 18 architecture Blender tests, 63 vehicle host unit tests, 23 vehicle Blender tests, and 19 vehicle camera scenarios. These counts describe bounded helper tests with controlled inputs. They are not a photorealism score or a full-car/city benchmark. The actual Blender runs used 4.3.2; host dependency versions and narrower contracts are documented in each package.
+Published development coverage includes the existing 97 architecture host scenarios, 18 architecture Blender tests, 63 vehicle host unit tests, 23 vehicle Blender tests, and 19 vehicle camera scenarios, plus 18 shared condition-planner tests available in each package. These counts describe bounded helper tests with controlled inputs. They are not a photorealism score or a full-car/city benchmark. The actual Blender runs used 4.3.2; host dependency versions and narrower contracts are documented in each package.
 
 **Real Unreal Engine and BeamNG validation remains project work.** The architectural Unreal adapter has host/mock coverage, and the vehicle package supplies preparation workflows and checks. Neither establishes a tested end-to-end game implementation in this development environment. A complete soft-body vehicle needs an actual solver, structure, bindings, collision, mass, mounts, damage behavior, and observed runtime tests.
 

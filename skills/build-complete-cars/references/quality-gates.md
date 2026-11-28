@@ -70,6 +70,21 @@ The following gates are a dependency structure, not a requirement to produce a l
 
 Set tolerances and the review rubric before comparing candidates. Derive them from reliable measurements, reference uncertainty, output resolution, expected camera range and the purpose of the asset. Avoid invented universal percentages, triangle counts or photorealism scores. A gate can pass for a named view/state and remain unverified elsewhere.
 
+### Conditional requirements for condition and progression
+
+When wrecks, repairs, restorations or upgrades are requested, add the relevant requirements below to the project contract. Use [vehicle-condition-progression.md](vehicle-condition-progression.md), [vehicle-material-research.md](vehicle-material-research.md) and [condition-runtime.md](condition-runtime.md). The existing helper minimums do not automatically enforce these project-specific requirements: add explicit `extra.` checks with actual dependencies, artifacts and acceptance criteria.
+
+| Gate scope | Additional acceptance requirement |
+|---|---|
+| V0–V2 | Record source condition, target stages/branches, installed part identities, permitted transition scopes and compatible interfaces. Separate authored completion from observed damage and specify the real runtime representation when required. |
+| V3–V4 | Inspect damaged/repaired geometry, panel returns, exposed inner structure, mounts and receiving interfaces. Show that missing or displaced parts reveal coherent geometry. Include dependent service connections and removed-part disposition. |
+| V5 | Bind each consequential material to substrate/coating/process evidence, actual maps and metric scale. Retain comparable before/after/intermediate views and protected-region checks. Prove that a local repair preserves unaffected spatial marks and material instances. |
+| V6 | Exercise relevant loose, repaired and upgraded assemblies through required poses. Inspect attachment authority, clearances, persistent mark anchoring and deformation bindings. An authored pose cannot establish a physical loose-panel simulation. |
+| V7 | Exercise actual target transitions, variant compatibility, instance isolation, collision/mass/function changes and required runtime damage reconciliation. Check motion, texture streaming and visual stability from the gameplay views. |
+| V8 | Reopen sources and, where gameplay is requested, load a fresh saved session. Confirm part/variant identity, persistent history and protected overrides; test interrupted transition/retry behavior where implemented. |
+
+Bind the condition catalog, source snapshot, transition plan, mapping/mask manifest and actual runtime state to the affected evidence. A plan's declared parent digest does not observe the live scene. A passing operation-scope check does not establish that a label such as corrosion-treated or engine-running is physically correct. Retain that distinction in records and reporting.
+
 Use three distinct status layers: operation execution, criterion outcome and stage readiness. A completed script can yield a failed criterion. A passing geometric criterion cannot establish appearance. A required missing, stale, unsupported or blocked check prevents that stage becoming ready.
 
 Bind retained evidence to a specific scene/candidate revision, contract revision, affected input hashes, method/version, tolerance or rubric, state and output artifacts. Use local file hashes only for the dependencies they actually cover. A saved-file hash does not describe unsaved GUI edits, external procedural dependencies or every runtime property.

@@ -4,6 +4,8 @@ Apply these procedures when selecting, building, diagnosing, or revising archite
 
 Technical source labels refer to [sources.md](sources.md).
 
+Use [material-research.md](material-research.md) to establish substrate, finish and deterioration evidence before asset selection. Use [architectural-condition-progression.md](architectural-condition-progression.md) for scoped repairs and renovation stages, and [condition-runtime.md](condition-runtime.md) for persistent state, instance isolation and engine verification. Keep material appearance and construction/service condition separate.
+
 ## Contents
 
 1. Admit materials through a manifest

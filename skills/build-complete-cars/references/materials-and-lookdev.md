@@ -2,6 +2,8 @@
 
 Use this guide after the relevant surface shape and assembly are credible. Match the specific vehicle, finish, condition and lighting references. Keep manufacturing structure, material response, use history and current wet/damaged state distinct.
 
+Use [vehicle-material-research.md](vehicle-material-research.md) to establish the substrate/coating/process evidence and acquire suitable maps. Use [vehicle-condition-progression.md](vehicle-condition-progression.md) for wrecks, repairs and upgrades, and [condition-runtime.md](condition-runtime.md) to bind persistent appearance to actual assets and gameplay. This guide owns shading and comparison, not the physical meaning of a repair.
+
 ## Contents
 
 1. Lock appearance comparisons
