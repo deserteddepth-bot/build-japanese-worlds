@@ -1,12 +1,62 @@
 # Japanese Worldbuilding for Blender
 
-An agent skill for building and revising Japanese architectural environments in Blender from reference images, existing roads, and scene files. It combines architectural and material workflows with executable geometry checks, conditional camera fitting, dependency tracking, and a parameterized facade study.
+This skill was developed to address the practical problems we encountered when using Codex to build architecture in Blender from 2D references: uncertain depth and proportions, missing construction logic, inconsistent materials, and changes that execute successfully but fail when the actual scene is inspected.
+
+It gives the agent a repeatable process for researching references, making spatial assumptions explicit, building connected architectural systems, measuring geometry, inspecting renders, and correcting the result. The package combines that workflow with executable geometry checks, conditional camera fitting, dependency tracking, and a parameterized facade study.
+
+**Japanese architecture is the starting specialization. The underlying method can be adapted to other architectural traditions.** Give the complete package to your preferred AI agent, supply relevant references, and ask it to research the target architecture and adapt the regional assumptions. Automated modeling requires an agent with file access, Blender execution, and image-inspection tools; the adaptation process is explained below.
 
 The focus is buildings, roads, elevated passages, facades, drainage, services, and urban surroundings. Vehicle and character modeling are outside its scope.
 
 ![Authored facade construction study rendered in Blender](docs/images/facade-study.png)
 
 *Actual Blender render of the included construction study. The dimensions are authored assumptions and the materials are diagnostic approximations. This image demonstrates an assembly, not a reconstructed Japanese location or a scanned-material realism benchmark.*
+
+## Why this skill exists
+
+In a reference-based modeling task, the agent has to connect what is visible in an image with how the place could work in three dimensions. A facade can match one camera while its building is too shallow. A road can appear to enter a tower while a floor slab blocks its passage. A convincing material can lose its scale or move its stains after a geometry edit. These are the kinds of failures this workflow is designed to address.
+
+| Problem in the workflow | How the skill addresses it |
+|---|---|
+| Uncertain scale, proportions, and depth from a 2D image | Separate observed, measured, inferred, and assumed values; use credible dimensional anchors; compare camera and massing hypotheses before adding detail. See [architecture](references/architecture.md) and [reference fitting](references/reference-fitting.md). |
+| Disconnected architectural parts or implausible hidden geometry | Define relationships between routes, envelopes, supports, floors, openings, facade systems, drainage, and services. Check how assemblies fit using sections and revealing views. See [architecture](references/architecture.md) and [visual craft](references/visual-craft.md). |
+| Roads or openings that look connected but are obstructed | Establish entry, interior, and exit along a continuous route; check relevant obstacles and require separate evidence that the supplied clearance volumes cover that route. See [clearance](references/clearance.md). |
+| A script succeeds, but the visual result misses the reference | Observe the actual scene, render comparable views, inspect visible discrepancies, and distinguish execution success from a passed check. See [verification](references/verification.md) and [runtime](references/runtime.md). |
+| Generic surfaces, incorrect texture scale, or arbitrary weathering | Research material identity, preserve physical feature scale, and give fading, corrosion, runoff, and repairs a location, cause, and history. See [materials](references/materials.md). |
+| A local revision changes unrelated geometry or appearance | Use scoped edits, persistent identities, stable mapping, protected state, and declared dependencies; refresh evidence affected by the change. See [procedural contracts](references/procedural-contracts.md) and [dependencies](references/dependencies.md). |
+| Several agents overwrite each other's work or accept weak results | Separate proposals and review, keep one canonical scene writer, and judge actual images against references and explicit criteria. See [agent coordination](SKILL.md#8-coordinate-proposals-and-one-canonical-writer). |
+
+A single photograph can fit several different 3D solutions. For an unseen rear facade, the agent should seek useful additional evidence, use construction logic to propose a coherent completion, record its assumptions, and keep them editable. Apparent symmetry is a hypothesis to check. For a road passing through a building, continuity constrains where an exit and its connecting geometry must go; it does not establish the exact appearance of the real building's hidden side.
+
+The improvement comes from explicit reasoning, suitable tools, and feedback from the actual scene. The package operates through instructions and bounded helpers around the model. The development checks and limits below describe what has been tested.
+
+## Adapt it to another architecture
+
+You can give the entire repository to another AI agent and ask it to adapt the skill for a different place, period, or building tradition. Examples include Mediterranean coastal streets, European industrial districts, or a fictional city built from a coherent family of references. Keep the guides and scripts with `SKILL.md`, so the agent can follow the workflow and inspect the helpers it intends to use.
+
+The adaptation needs architectural research as well as visual references. Define the target context, then establish its parcel patterns, building uses, massing, facade systems, openings, roof edges, road relationships, drainage, services, materials, and maintenance history. Replace the Japanese defaults where they do not apply. Preserve the methods for handling uncertainty, checking geometry, inspecting renders, and protecting accepted work.
+
+Give the agent photographs and detail crops, plus plans, measurements, material references, or construction documentation when available. Ask it to explain what each source establishes and which decisions remain assumptions. Prove one representative assembly in actual Blender geometry and renders before expanding the environment.
+
+A starting prompt for another agent:
+
+```text
+Read this repository's SKILL.md and the guides relevant to my task.
+Adapt the worldbuilding workflow to [place, architectural tradition, period]
+using the attached references and my existing scene.
+
+Research the local construction logic, building types, street relationships,
+materials, and weathering. Replace the Japanese defaults that do not apply.
+Identify observed, measured, inferred, and assumed dimensions. Resolve camera,
+scale, and depth ambiguities where the evidence allows; keep the rest editable.
+
+Build one representative assembly in Blender. Inspect reference-matched,
+neutral, oblique, and section views. Correct the largest visible discrepancies
+before expanding. Preserve protected geometry and stable material mapping.
+Report actual checks, unresolved assumptions, and tool limitations.
+```
+
+An agent that only reads text can help prepare an adapted skill and project brief. Executing and verifying the scene requires suitable tools, and research requires supplied sources or research access. Compatibility with every AI runtime and architectural tradition has not been established.
 
 ## What is included
 
