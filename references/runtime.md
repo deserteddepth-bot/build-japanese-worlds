@@ -199,6 +199,8 @@ When transferability matters, reopen a packaged copy from a different directory 
 
 Discover the actual engine version and exporter/importer route. Registered export operators do not establish a working import or correct material transfer.
 
+For Unreal finishing, use [unreal-worldbuilding.md](unreal-worldbuilding.md) for import ownership, physical materials, night lighting, vegetation and route review. Use [urban-detail.md](urban-detail.md) for the architectural decisions. The [sampled road survey](road-visibility.md) can inform effort allocation, while [detail-manifest.md](detail-manifest.md) plans permitted variants in supplied slots. The separate [Unreal adapter](unreal-adapter.md) creates candidates from existing assets only after its declared preflight; it does not implement the entire engine workflow.
+
 Start with a small diagnostic asset: a known physical dimension, an asymmetric normal feature, representative roughness regions, an instance, and suitable collision. Verify actual units, axes, tangent conventions, texture channels, mapping, instance placement, and route behavior in the destination.
 
 Retain editable Blender sources; export evaluated copies as required. Bake needed channels or recreate materials when procedural nodes cannot transfer. Check bake targets, projection/cage, island padding, and mip behavior. Do not silently flip normal-map channels twice.
@@ -210,5 +212,7 @@ Record hardware, resolution, internal resolution, quality settings, camera path/
 ## 8. Support boundaries
 
 The observer was exercised on controlled Blender 4.3.2 fixtures with transforms, a modifier, instances, filtering, truncation, error handling, repeated observations, and preservation checks. The evidence tool was exercised on controlled numeric/mask inputs and stale, missing, duplicate, or changed evidence. The dependency helper was exercised on branch-specific invalidation, selected JSON fields, missing/invalid inputs, and gate recomputation. The camera, clearance, and assembly guides describe their separately executed coverage.
+
+The new sampled-route suite passed 18 tests in Blender 4.3.2. The detail planner passed 26 host-Python tests, and the Unreal adapter passed 24 host/mock tests plus a planner-to-adapter schema check. The latter tests did not run Unreal, inspect shaders or establish target-project compatibility. Their runnable suites and narrower contracts are included in the corresponding guides.
 
 Those tests establish bounded helper behavior, including clearance of supported supplied volumes and conditional camera projection. They do not establish a finished reconstruction, full scene immutability, complete route coverage, photorealism, or engine quality. Inspect runtime compatibility in each new environment and advance claims only with actual project evidence.

@@ -1,8 +1,9 @@
 interface:
   display_name: Japanese Worldbuilding
-  short_description: Japanese architecture, materials, and worldbuilding
-  default_prompt: Use $build-japanese-worlds to build a Japanese architectural
-    environment from my references with coherent construction, materials, and weathering.
+  short_description: Detailed roadside architecture for Blender and Unreal
+  default_prompt: Use $build-japanese-worlds to build and verify reference-led roadside
+    architecture in Blender and Unreal, with detailed visible facades, physical materials,
+    night lighting, inhabited windows, and plausible vegetation.
 policy:
   products:
   - chatgpt

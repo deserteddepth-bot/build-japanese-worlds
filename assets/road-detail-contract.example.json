@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0",
+  "project_id": "roadside_example",
+  "coordinate_system": "unreal_world_cm",
+  "seed": 12,
+  "operation_id": "detail_candidate_001",
+  "buildings": [
+    {
+      "id": "corner_building",
+      "name": "Illustrative corner shop with upper apartments",
+      "context": {
+        "use": "Authored example: ground-floor shop and upper apartments.",
+        "facade_system": "Authored example: painted panels, recessed windows and a supported balcony planter.",
+        "maintenance": "Shared coating age within the front facade, one retained sign, restrained vegetation.",
+        "reference_summary": "Synthetic schema example only. Replace every asset, transform and provenance entry with project evidence; no photograph or real scene is represented."
+      },
+      "groups": [
+        {
+          "id": "road_front",
+          "context": "Facade facing the intended player route; actual route visibility is unknown.",
+          "window_states": [
+            {
+              "id": "quiet",
+              "weight": 3,
+              "occupancy": "unknown",
+              "lighting": "unlit",
+              "provenance": {
+                "kind": "authored",
+                "source": "Synthetic example: a dark opening does not establish an empty room."
+              }
+            },
+            {
+              "id": "occupied",
+              "weight": 1,
+              "occupancy": "occupied",
+              "lighting": "lit",
+              "provenance": {
+                "kind": "authored",
+                "source": "Synthetic example: a chosen interior proxy state, not inferred occupancy."
+              }
+            }
+          ],
+          "slots": [
+            {
+              "id": "front_panel_a",
+              "semantic_kind": "facade_panel",
+              "reference": {
+                "constraint": "allow_variation",
+                "provenance": {
+                  "kind": "authored",
+                  "source": "Synthetic example: these two paint treatments are explicitly allowed."
+                }
+              },
+              "transform": {
+                "location_cm": [100, 0, 450],
+                "rotation_deg": [0, 90, 0],
+                "scale": [1, 1, 1]
+              },
+              "variants": [
+                {
+                  "id": "painted",
+                  "weight": 4,
+                  "mesh_asset": "/Game/Roadside/Meshes/SM_FacadePanel",
+                  "materials": [
+                    {
+                      "slot_index": 0,
+                      "parent_asset": "/Game/Roadside/Materials/M_FacadePaint",
+                      "scalar_parameters": {
+                        "Roughness": {
+                          "min": 0.55,
+                          "max": 0.68,
+                          "correlation": "group",
+                          "channel": "coating_age"
+                        }
+                      },
+                      "vector_parameters": {
+                        "BaseColorTint": {
+                          "min": [0.34, 0.32, 0.28, 1],
+                          "max": [0.43, 0.41, 0.36, 1],
+                          "correlation": "group",
+                          "channel": "coating_age"
+                        }
+                      },
+                      "texture_parameters": {
+                        "BaseColorTexture": "/Game/Roadside/Textures/T_PaintedPanel_BaseColor"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "replacement_panel",
+                  "weight": 1,
+                  "mesh_asset": "/Game/Roadside/Meshes/SM_FacadePanel",
+                  "materials": [
+                    {
+                      "slot_index": 0,
+                      "parent_asset": "/Game/Roadside/Materials/MI_ReplacementPanel",
+                      "scalar_parameters": {"Roughness": 0.57},
+                      "vector_parameters": {"BaseColorTint": [0.42, 0.40, 0.35, 1]}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "front_panel_b",
+              "semantic_kind": "facade_panel",
+              "reference": {
+                "constraint": "allow_variation",
+                "provenance": {
+                  "kind": "authored",
+                  "source": "Synthetic example: same coating group as front_panel_a."
+                }
+              },
+              "transform": {
+                "location_cm": [400, 0, 450],
+                "rotation_deg": [0, 90, 0],
+                "scale": [1, 1, 1]
+              },
+              "variants": [
+                {
+                  "id": "painted",
+                  "weight": 1,
+                  "mesh_asset": "/Game/Roadside/Meshes/SM_FacadePanel.SM_FacadePanel",
+                  "materials": [
+                    {
+                      "slot_index": 0,
+                      "parent_asset": "/Game/Roadside/Materials/M_FacadePaint",
+                      "scalar_parameters": {
+                        "Roughness": {
+                          "min": 0.55,
+                          "max": 0.68,
+                          "correlation": "group",
+                          "channel": "coating_age"
+                        }
+                      },
+                      "vector_parameters": {
+                        "BaseColorTint": {
+                          "min": [0.34, 0.32, 0.28, 1],
+                          "max": [0.43, 0.41, 0.36, 1],
+                          "correlation": "group",
+                          "channel": "coating_age"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "room201_window",
+              "semantic_kind": "window",
+              "reference": {
+                "constraint": "allow_variation",
+                "provenance": {
+                  "kind": "authored",
+                  "source": "Synthetic example: room-level state variation is explicitly permitted."
+                }
+              },
+              "transform": {
+                "location_cm": [250, 0, 450],
+                "rotation_deg": [0, 90, 0],
+                "scale": [1, 1, 1]
+              },
+              "window": {"correlation": "room", "room_id": "room201"},
+              "variants": [
+                {
+                  "id": "quiet_glazing",
+                  "weight": 1,
+                  "window_state_id": "quiet",
+                  "mesh_asset": "/Game/Roadside/Meshes/SM_WindowQuiet"
+                },
+                {
+                  "id": "occupied_glazing",
+                  "weight": 1,
+                  "window_state_id": "occupied",
+                  "mesh_asset": "/Game/Roadside/Meshes/SM_WindowOccupied"
+                }
+              ]
+            },
+            {
+              "id": "room201_interior",
+              "semantic_kind": "interior_proxy",
+              "reference": {
+                "constraint": "allow_variation",
+                "provenance": {
+                  "kind": "authored",
+                  "source": "Synthetic example: alternate interior proxy meshes agree with the window state."
+                }
+              },
+              "transform": {
+                "location_cm": [250, 70, 450],
+                "rotation_deg": [0, 90, 0],
+                "scale": [1, 1, 1]
+              },
+              "window": {"correlation": "room", "room_id": "room201"},
+              "variants": [
+                {
+                  "id": "quiet_proxy",
+                  "weight": 1,
+                  "window_state_id": "quiet",
+                  "mesh_asset": "/Game/Roadside/Meshes/SM_InteriorQuiet"
+                },
+                {
+                  "id": "occupied_proxy",
+                  "weight": 1,
+                  "window_state_id": "occupied",
+                  "mesh_asset": "/Game/Roadside/Meshes/SM_InteriorOccupied",
+                  "materials": [
+                    {
+                      "slot_index": 0,
+                      "parent_asset": "/Game/Roadside/Materials/M_InteriorProxy",
+                      "scalar_parameters": {"EmissiveIntensity": 1.8},
+                      "vector_parameters": {"EmissiveTint": [0.72, 0.45, 0.19, 1]}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "shop_sign",
+              "semantic_kind": "signage",
+              "reference": {
+                "constraint": "fixed",
+                "provenance": {
+                  "kind": "authored",
+                  "source": "Synthetic example: retained sign design and placement cannot be randomized."
+                }
+              },
+              "transform": {
+                "location_cm": [250, -20, 260],
+                "rotation_deg": [0, 90, 0],
+                "scale": [1, 1, 1]
+              },
+              "variants": [
+                {
+                  "id": "retained_sign",
+                  "weight": 1,
+                  "mesh_asset": "/Game/Roadside/Meshes/SM_RetainedShopSign"
+                }
+              ]
+            },
+            {
+              "id": "balcony_vines",
+              "semantic_kind": "vegetation",
+              "reference": {
+                "constraint": "allow_variation",
+                "allow_omission": true,
+                "provenance": {
+                  "kind": "authored",
+                  "source": "Synthetic example: optional vines are allowed only at this supported planter."
+                }
+              },
+              "transform": {
+                "location_cm": [520, -35, 580],
+                "rotation_deg": [0, 90, 0],
+                "scale": [1, 1, 1]
+              },
+              "vegetation": {
+                "root_anchor": {
+                  "id": "balcony_planter_root",
+                  "location_cm": [520, -35, 580],
+                  "support_kind": "planter",
+                  "support_id": "balcony_planter",
+                  "pivot_is_root": true
+                },
+                "growth_form": "hanging",
+                "growth_direction": [0, 0, -1],
+                "allowed_region_id": "balcony_green_zone",
+                "exclusion_region_ids": ["road_clearance", "window_openings", "shop_sign_zone"],
+                "assertions": {
+                  "root_supported": true,
+                  "placement_allowed": true,
+                  "exclusions_clear": true,
+                  "source": "Synthetic author declarations for schema testing only; replace with project-specific evidence.",
+                  "scope": "Illustrative vine mesh envelope and planter slot; no scene or collision test was performed."
+                }
+              },
+              "variants": [
+                {
+                  "id": "restrained_vines",
+                  "weight": 4,
+                  "mesh_asset": "/Game/Roadside/Meshes/SM_HangingVinesRootPivot"
+                },
+                {
+                  "id": "absent_vines",
+                  "weight": 1,
+                  "omit": true,
+                  "reason": "The authored example explicitly permits an empty planter; reference-required vegetation must never use this option."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

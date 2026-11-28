@@ -1,8 +1,8 @@
-# Japanese Worldbuilding for Blender
+# Japanese Worldbuilding for Blender and Unreal
 
 This skill was developed to address the practical problems we encountered when using Codex to build architecture in Blender from 2D references: uncertain depth and proportions, missing construction logic, inconsistent materials, and changes that execute successfully but fail when the actual scene is inspected.
 
-It gives the agent a repeatable process for researching references, making spatial assumptions explicit, building connected architectural systems, measuring geometry, inspecting renders, and correcting the result. The package combines that workflow with executable geometry checks, conditional camera fitting, dependency tracking, and a parameterized facade study.
+It gives the agent a repeatable process for researching references, making spatial assumptions explicit, building connected architectural systems, measuring geometry, inspecting renders, and correcting the result. The package combines that workflow with executable geometry checks, conditional camera fitting, dependency tracking, and a parameterized facade study. It now adds sampled road-view inspection, deterministic architectural detail plans, and an Unreal candidate adapter for supplied assets, supported by guides for physical materials, night lighting, inhabited windows, and plausible vegetation.
 
 **Japanese architecture is the starting specialization. The underlying method can be adapted to other architectural traditions.** Give the complete package to your preferred AI agent, supply relevant references, and ask it to research the target architecture and adapt the regional assumptions. Automated modeling requires an agent with file access, Blender execution, and image-inspection tools; the adaptation process is explained below.
 
@@ -23,6 +23,9 @@ In a reference-based modeling task, the agent has to connect what is visible in 
 | Roads or openings that look connected but are obstructed | Establish entry, interior, and exit along a continuous route; check relevant obstacles and require separate evidence that the supplied clearance volumes cover that route. See [clearance](references/clearance.md). |
 | A script succeeds, but the visual result misses the reference | Observe the actual scene, render comparable views, inspect visible discrepancies, and distinguish execution success from a passed check. See [verification](references/verification.md) and [runtime](references/runtime.md). |
 | Generic surfaces, incorrect texture scale, or arbitrary weathering | Research material identity, preserve physical feature scale, and give fading, corrosion, runoff, and repairs a location, cause, and history. See [materials](references/materials.md). |
+| Facades look flat or detail is spent where the player cannot see it | Survey authored route samples, preserve visible construction depth, and retain indirect shadow/reflection contributors. Unknown visibility remains a review priority. See [road visibility](references/road-visibility.md) and [urban detail](references/urban-detail.md). |
+| Random windows, paint, repairs, or foliage destroy architectural coherence | Use explicit reference constraints, stable identities, correlated building/room states, and rooted vegetation declarations. The [detail planner](references/detail-manifest.md) selects only supplied alternatives at authored positions. |
+| Night windows glow uniformly, darkness is lost, or Blender materials change in-engine | Separate room geometry, emission, actual illumination, reflections, and exposure. Verify texture conventions, source ownership, reimport, and motion in the actual target. See [Unreal finishing](references/unreal-worldbuilding.md). |
 | A local revision changes unrelated geometry or appearance | Use scoped edits, persistent identities, stable mapping, protected state, and declared dependencies; refresh evidence affected by the change. See [procedural contracts](references/procedural-contracts.md) and [dependencies](references/dependencies.md). |
 | Several agents overwrite each other's work or accept weak results | Separate proposals and review, keep one canonical scene writer, and judge actual images against references and explicit criteria. See [agent coordination](SKILL.md#8-coordinate-proposals-and-one-canonical-writer). |
 
@@ -65,6 +68,9 @@ An agent that only reads text can help prepare an adapted skill and project brie
 | [SKILL.md](SKILL.md) | Main agent workflow and routing into the specialist guides |
 | [Architecture](references/architecture.md) and [visual craft](references/visual-craft.md) | Reference analysis, spatial relationships, assemblies, local identity, and useful inspection views |
 | [Materials](references/materials.md) | PBR intake, physical scale, fading, corrosion, deposits, wetness, and stable mapping |
+| [Urban detail](references/urban-detail.md) and [road visibility](references/road-visibility.md) | Reference obligations, road-facing construction, inhabited rooms, supported vegetation, and a read-only Blender camera-sample survey |
+| [Detail manifest](references/detail-manifest.md) | Deterministic variant and material selection in supplied slots, shared room states, fixed references, stable identities, and explicit omissions |
+| [Unreal finishing](references/unreal-worldbuilding.md) and [candidate adapter](references/unreal-adapter.md) | Target-engine material/lighting workflow and a bounded script that creates new actors and material instances from existing assets |
 | [Camera fitting](references/reference-fitting.md) | Bounded pose refinement from supplied 3D/2D correspondences, known intrinsics, and a plausible seed |
 | [Clearance](references/clearance.md) | Read-only intersection checks between supplied convex volumes and supported evaluated obstacles |
 | [Facade study](references/assembly-study.md) | Deterministic opening, wall, cladding, frame, sill, roof edge, gutter, downpipe, and ground inlet |
@@ -107,8 +113,11 @@ Blender-facing tools run inside Blender. The host tools run in ordinary Python. 
 |---|---|
 | `blender_probe.py` | Blender Python; read-only observation |
 | `blender_clearance.py` | Blender Python; read-only supplied-volume checks |
+| `blender_route_visibility.py` | Blender Python; read-only sampled camera projection and opaque first-hit rays |
 | `build_facade_study.py` | Blender Python; creates a new candidate file |
 | `dependency_graph.py` | Host Python standard library |
+| `detail_manifest.py` | Host Python standard library; plans supplied detail variants |
+| `unreal_detail_apply.py` | Host Python for schema validation; Unreal Editor Python for live preflight and candidate application |
 | `evidence_tools.py` | Host Python; Pillow additionally required for image-mask comparison |
 | `camera_fit.py` | Host Python with NumPy and SciPy |
 
@@ -122,7 +131,30 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-The standard-library dependency helper does not require that package installation.
+The standard-library dependency, detail-planning, and Unreal validation helpers do not require that package installation. Unreal application requires existing project assets, supported exposed material parameters, the relevant Editor scripting capabilities, and a standalone non-World-Partition review map. The adapter checks Unreal 5.4+ within major 5 and every API it uses; this capability gate is not a claim of testing those engine versions. **The adapter has not been executed in a real Unreal Editor in this development environment.**
+
+## Finish a road-facing Unreal environment
+
+Start with the actual references and player route. Match the defining silhouettes, openings, material boundaries, color relationships, and visible exceptions. Concentrate detail on the parts that survive the intended camera distance, angle, speed, and resolution. Preserve the silhouettes, shadows, reflections, and light blocking of other regions. A rear wall that is absent from sampled views may still affect the scene.
+
+The finishing guides require middle-scale construction such as window reveals, frame setbacks, panel terminations, balcony undersides, drainage, equipment supports, and ground contact before decorative scatter. Related changes follow building use and maintenance history. Windows and their interior proxies share room states; visible reference arrangements can remain fixed. Occasional hanging or climbing plants need a root, support, credible growth path, and reviewed exclusions around roads, openings, signs, and services.
+
+Use the [route survey](references/road-visibility.md) for its declared Blender observations. Author the asset slots and their allowed variants, then run the portable planner and adapter validation:
+
+```bash
+python scripts/detail_manifest.py validate --input /absolute/project/detail-contract.json
+python scripts/detail_manifest.py plan --input /absolute/project/detail-contract.json \
+  --output /absolute/project/detail-plan-001.json
+python scripts/unreal_detail_apply.py --manifest /absolute/project/detail-plan-001.json \
+  --namespace /Game/DetailCandidates/Review001 --validate-only \
+  --report /absolute/project/qa/detail-contract-001.json
+```
+
+The [example contract](assets/road-detail-contract.example.json) demonstrates the schema with synthetic transforms and placeholder asset paths. It does not provide those meshes or materials. The planner preserves authored transforms and selects supplied options; it does not infer mounting positions, generate a texture library, place real lights, or test physical collision.
+
+Continue with the [Unreal adapter's live dry-run and apply instructions](references/unreal-adapter.md) once the project contains the required assets. It independently checks the current level, available APIs, asset types, material slots, parameters, and supported texture flags before creating new candidates. It records partial work, reads back requested properties, and leaves new content unsaved for normal project review and saving. A successful application remains visually unreviewed.
+
+Use the [Unreal finishing guide](references/unreal-worldbuilding.md) to complete actual lighting, material authoring, dressing, reimport checks, and runtime verification with the project's tools. Test the road in motion for exposure transitions, window depth, foliage contact, shimmer, popping, reflections, and streaming. The bundled adapter is only one step in that workflow.
 
 ## Build the included construction study
 
@@ -146,18 +178,29 @@ The generator writes a candidate, an execution report, and four rendered views. 
 
 *The section uses derived mesh copies and a technical cap color. The source assembly remains intact. Glazing uses an explicitly documented inspection proxy; final material validation is separate.*
 
-## Run the portable checks
+## Run the included checks
 
 From this repository:
 
 ```bash
 python tests/test_dependency_graph.py
 python tests/test_evidence_tools.py
+python tests/test_detail_manifest.py
+python tests/test_unreal_detail_apply.py
 ```
 
-The included suites cover **25 dependency scenarios** and **22 evidence scenarios**. They create temporary fixtures and can be repeated without placing generated reports in the checkout. The evidence suite requires Pillow; neither suite requires Blender.
+These suites cover **25 dependency scenarios**, **22 evidence scenarios**, **26 detail-planning scenarios**, and **24 Unreal adapter host/mock scenarios**. They create temporary fixtures and can be repeated without placing generated reports in the checkout. The evidence suite requires Pillow; these four suites require neither Blender nor Unreal. An injected fake engine is explicitly reported as mock evidence and cannot serve as a real Editor preflight.
 
-The specialist guides also describe development checks performed with Blender and the camera fitter, including instance transforms, containment, crop conventions, scoped assembly edits, and candidate preservation. Those larger development fixture suites are not included in this initial publication. The two portable suites do not stand in for those scene-level checks.
+The sampled-route suite runs inside a fresh background Blender process:
+
+```bash
+blender --background --factory-startup --python-exit-code 1 \
+  --python tests/test_route_visibility_blender.py
+```
+
+Its **18 Blender tests** cover projection, occlusion, additional views, metric scaling, evaluated geometry, unsupported/unknown coverage, source preservation, input validation, and exclusive output creation. Planner output also passed the actual adapter's schema validation. These checks establish their bounded helper behavior, not photorealism or real Unreal compatibility.
+
+The specialist guides also describe earlier development checks performed with Blender and the camera fitter, including instance transforms, containment, crop conventions, scoped assembly edits, and candidate preservation. Those earlier larger fixture suites are not included. The portable suites do not stand in for scene-level checks.
 
 ## Scope and limitations
 
@@ -167,7 +210,11 @@ The clearance helper checks supported obstacles against supplied convex cells. A
 
 The dependency helper covers explicitly declared inputs. It does not automatically discover every Blender material, external image, or unsaved GUI change.
 
-The facade study is a bounded construction specimen with diagnostic materials and no production UV layout. This repository contains no captured PBR library, district photography, finished Japanese environment kit, or verified Unreal integration.
+The route survey samples authored cameras and target surfaces using projected bounds and opaque first-hit rays. It does not prove continuous route visibility, transparency, reflections, or all indirect influences. Unknown coverage retains priority; an unobserved result never authorizes deletion.
+
+The detail planner validates author-supplied declarations and chooses permitted assets and parameters. Vegetation support is an explicit author assertion, not a geometric test. The Unreal adapter creates only new ordinary static-mesh actors and compatible material instances from existing assets. It does not implement PCG, a foliage system, automatic material graphs, lights, Nanite conversion, World Partition application, or an asset importer. Its host/mock tests cannot establish actual Editor, rendering, persistence, or performance behavior.
+
+The facade study is a bounded construction specimen with diagnostic materials and no production UV layout. This repository contains no captured PBR library, district photography, or finished Japanese environment kit. Actual Unreal project validation remains required.
 
 An executed operation, a passing check, and a ready project stage have distinct meanings throughout the workflow. Use actual renders and scene evidence before making visual-quality claims.
 

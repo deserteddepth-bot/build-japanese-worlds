@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "operation_id": "route-review-001",
+  "route_id": "authored-road-pilot",
+  "frame_id": "project-blender-world",
+  "meters_per_blender_unit": 1.0,
+  "scale_basis": "Illustrative authored coordinates; replace with the project's verified scale basis",
+  "surface_samples_per_object": 32,
+  "near_m": 0.01,
+  "ray_epsilon_m": 0.002,
+  "cameras": [
+    {"id": "approach", "position_m": [0, -12, 2], "target_m": [0, 0, 2], "up": [0, 0, 1], "fov_y_deg": 60, "aspect": 1.7777777778, "height_px": 1080},
+    {"id": "passing", "position_m": [10, -6, 3], "target_m": [0, 0, 3], "up": [0, 0, 1], "fov_y_deg": 60, "aspect": 1.7777777778, "height_px": 1080}
+  ],
+  "targets": [
+    {"id": "building-a/street-facade", "object_names": ["Facade_Street"]},
+    {"id": "building-a/rear-facade", "object_names": ["Facade_Back"]}
+  ]
+}

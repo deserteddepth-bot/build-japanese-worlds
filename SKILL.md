@@ -1,13 +1,13 @@
 ---
 name: build-japanese-worlds
-description: Build, refine, and verify hyperrealistic Japanese architectural environments in Blender from photographs, concept images, existing roads, or scene files. Use for architecture, Osaka-inspired districts, facades, elevated roads, tunnels, urban surroundings, scanned PBR materials, fading, corrosion, weathering, reference reconstruction, scoped revisions, and game-engine preparation. Includes construction and material guides, coordinated agents, Blender observation, conditional camera fitting, supplied-volume clearance, a deterministic facade study, and dependency-aware evidence. Excludes vehicle and character modeling.
+description: Build, refine, and verify architectural environments in Blender and detail supplied assets in Unreal Engine from references, existing roads, or scenes. Use for Japanese districts and other researched traditions, roadside facades, tunnels, PBR surfaces, fading, corrosion, night lighting, lit or dark building interiors, hanging vegetation, scoped revisions, and engine preparation. Includes construction guides, sampled road visibility, correlated detail plans, a guarded Unreal candidate adapter, Blender observation, conditional camera fitting, supplied-volume clearance, and dependency-aware evidence. Excludes vehicle and character modeling.
 ---
 
 # Japanese Architectural Worldbuilding
 
 Build an editable place whose architecture, surfaces, use, and maintenance history remain convincing from the intended route. Follow the user's references and art direction. Prove progress with actual geometry, rendered images, and scoped evidence.
 
-This package supplies operating instructions, specialist guides, bounded executable checks, and a parameterized facade study. It does not contain a finished Japanese district kit, captured material library, reference photographs, unrestricted reconstruction/route solving, or verified Unreal integration. Select tools by their declared support; report the actual project evidence separately from synthetic helper tests.
+This package supplies operating instructions, specialist guides, bounded executable checks, a parameterized facade study, deterministic supplied-slot detail planning, and a guarded Unreal candidate adapter. It does not contain a finished district kit, captured material library, reference photographs, unrestricted reconstruction/route solving, or an end-to-end Unreal-validated project. Host validation and simulated editor tests do not establish live Unreal behavior. Select tools by their declared support; report actual project evidence separately from helper tests.
 
 ## 1. Select the shortest complete workflow
 
@@ -23,6 +23,11 @@ Read the relevant guide before its phase. Do not load every specialist guide for
 | Checking an authored passage volume | [Clearance](references/clearance.md) and `scripts/blender_clearance.py`; prove route coverage separately |
 | Reusable building operations or a first construction fragment | [Procedural contracts](references/procedural-contracts.md), [assembly study](references/assembly-study.md) |
 | Material creation or local appearance change | [Materials](references/materials.md), verification, and the relevant execution rules |
+| Roadside detail, room variation, services, or hanging vegetation | [Urban detail](references/urban-detail.md); preserve reference-fixed features before generating variation |
+| Allocating detail from the player's camera route | [Road visibility](references/road-visibility.md) and `scripts/blender_route_visibility.py` where its scope fits |
+| Repeatable choices for supplied assets and attachment slots | [Detail manifest](references/detail-manifest.md) and `scripts/detail_manifest.py` |
+| Unreal materials, night interiors, lighting, dressing, or final route review | [Unreal worldbuilding](references/unreal-worldbuilding.md), urban detail, and verification |
+| Applying a supplied detail manifest in Unreal Editor | [Unreal adapter](references/unreal-adapter.md); validate, live-preflight, then create a separate candidate |
 | Blender execution, captures, dependencies, export | [Runtime](references/runtime.md) |
 | Selective evidence reuse after edits | [Dependencies](references/dependencies.md) and `scripts/dependency_graph.py` |
 | Unexplained visual defect | Verification's differential diagnosis, then the relevant architecture/material section |
@@ -42,7 +47,11 @@ Choose a coherent reference district, period, road context, and building uses. D
 
 Name the dominant spatial relationship, supporting rhythms, quiet regions, and defining assemblies. Set three useful views: context, encounter from the intended route, and a reveal view exposing hidden weaknesses. Establish provisional final lighting during blockout while retaining separate neutral inspection.
 
+For a road game, make the actual player camera route the primary detail budget. Record camera height, FOV, resolution, motion and look freedom. Concentrate construction depth, readable surface history, window interiors and attached services on the visible encounters. Preserve silhouettes, shadow casters, reflection contributors and light-blocking geometry elsewhere. Sampled visibility never authorizes deleting unobserved geometry; missing evidence retains priority. Use road-visibility.md for measured scope and urban-detail.md for allocating effort.
+
 Attach each important visual objective to a reference crop and an observable acceptance condition. Identify the three largest visible discrepancies before adding more detail. Do not equate detail count, texture resolution, or a numerical similarity score with realism.
+
+Record reference-fixed features separately from permitted variation and inferred completion. Match visible openings, rhythms, major colors, material families, local light sources and vegetation placement before adding optional dressing. Retain the difference between a photographed color under its lighting/grade and the material's base color. Do not force a texture or exposure adjustment to hide incorrect geometry or illumination.
 
 ## 3. Observe the actual project
 
@@ -99,6 +108,8 @@ Before expanding an unproven kit, complete the smallest fragment exposing its di
 
 Use `scripts/build_facade_study.py` through its guide when a bounded opening/wall/service study is useful. Its diagnostic materials and authored dimensions do not establish regional authenticity or captured-surface realism. Adapt accepted mechanisms into project operations with explicit host frames, attachment interfaces, parameter dependencies, and preservation checks.
 
+Build middle-scale construction before decorative scatter: reveal and frame depths, sills, flashings, panel seams, soffits, parapets, balcony undersides, service supports and ground contacts where they read from the route. Reuse a coherent family with evidence-backed exceptions. Derive a short maintenance/use history for related variations instead of assigning unrelated random values to every element.
+
 Retain source references, dimensions, parameters, dependencies, useful accepted renders, and specific rejected variants. These become project examples only after execution. Never describe the guide's templates as a prevalidated asset library.
 
 Treat visual structural logic as architectural representation. Do not infer engineering verification from a convincing rendering.
@@ -114,6 +125,12 @@ Keep all channels aligned, with correct color/data interpretation and a tested n
 Preserve appearance through stable IDs, stored seeds, mapping anchors, coordinate frames, source hashes, and layer parameters. A seed alone cannot prevent stains moving after a UV or projection change. Decide explicitly whether relocation preserves object-local history or recalculates environmental exposure.
 
 Before a local edit, follow all mutable shared dependencies. A copied material can still share a node group or image mask. Isolate only the branch that must change. Verify the visible effect: halving a slider may not halve corroded area.
+
+For night scenes, build room or interior-proxy depth, window divisions, curtains/blinds and shared occupancy states at the level visible to the player. Keep deliberately dark rooms dark while preserving credible reflections and wall thickness. Separate visible emissive surfaces from the lighting needed to illuminate a space. Diagnose exposure, direct light, indirect light and reflection context independently in Unreal; emissive brightness alone cannot establish the intended result.
+
+Place vegetation only through a plausible rooted/support relationship and reference or authored intent. Respect planters, soil, drainage, growth direction, hanging/climbing structure, maintenance, road clearance, openings and signage. Keep lush, sparse and absent states available where the brief allows them. Inspect leaf scale, alpha coverage, shadow cost and motion in the destination engine. Follow urban-detail.md before selecting or placing foliage assets.
+
+Use the detail planner for deterministic selection among supplied asset/material variants at explicit world-space slots. Preserve stable IDs, building/group relationships, reference-fixed choices and allowed omissions. It produces a plan; it does not create missing meshes, source textures, infer attachment transforms or prove collisions. Use its evidence boundaries when moving the plan into Unreal.
 
 ## 8. Coordinate proposals and one canonical writer
 
@@ -158,6 +175,12 @@ Use G0 baseline, G1 spatial solution, G2 representative assembly, G3 integrated 
 Include intended lighting early; keep neutral checks active throughout. Test a camera route when motion belongs to the deliverable. Expand only after recurring assembly defects are corrected.
 
 For engine delivery, retain editable sources and verify actual import, physical dimensions, axes, normals, mapping, masks, collision, and representative material response. Bake or rebuild unsupported Blender shaders. Verify look, streaming, reflections, and performance in the actual target engine when required.
+
+For Unreal, read unreal-worldbuilding.md and use an actual representative route fragment before expanding. Establish ownership of Blender geometry, destination material instances, dressing and project settings so reimport preserves accepted changes. Require a documented material/texture manifest, correct data/color interpretation and physical scale. Existing Blender diagnostic shaders and manually added UVs that a generator replaces are not a production handoff.
+
+The Unreal adapter consumes already existing meshes, textures and compatible parent materials. Perform host validation and live editor preflight before applying into a new candidate namespace. Inspect its change journal, actual actors/materials, and saved persistence through the project's normal workflow. The adapter is not a general importer, lighting builder, PCG generator, asset library or automatic rollback manager. Never represent its validation-only path as engine execution.
+
+Verify route images under neutral and intended lighting, then actual movement with the project's relevant quality and hardware settings. Review nearby facade construction, occupied/dark windows, vegetation contacts, texture repetition, reflections, exposure adaptation, shimmer, popping and streaming. Set project-specific acceptance criteria from the brief and references. A renderer feature being enabled or a numeric helper passing does not establish visual quality.
 
 A missing engine leaves required runtime checks blocked or unverified. Deliver useful verified assets with that boundary stated. Do not claim Lumen behavior or performance from a Blender still.
 
