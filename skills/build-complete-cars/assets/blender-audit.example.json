@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "operation_id": "audit-rest-001",
+  "pose_id": "rest",
+  "frame_id": "vehicle-main",
+  "coordinate_system": "right_handed_x_forward_y_left_z_up_m",
+  "meters_per_blender_unit": 1.0,
+  "scale_basis": "Illustrative assumption only: replace with the actual measured or authored scene-scale basis.",
+  "area_epsilon_m2": 1e-12,
+  "id_property": "vehicle_id",
+  "frame": {"persistent_id": "vehicle-frame"},
+  "anchors": [
+    {"id": "hub-fl", "selector": {"persistent_id": "hub-fl"}},
+    {"id": "hub-fr", "selector": {"persistent_id": "hub-fr"}},
+    {"id": "hub-rl", "selector": {"persistent_id": "hub-rl"}},
+    {"id": "hub-rr", "selector": {"persistent_id": "hub-rr"}}
+  ],
+  "components": [
+    {"id": "body-render-shell", "selector": {"persistent_id": "body-render-shell"}, "topology_intent": "open_surface"},
+    {"id": "engine-block-envelope", "selector": {"persistent_id": "engine-block-envelope"}, "topology_intent": "closed_shell"}
+  ]
+}

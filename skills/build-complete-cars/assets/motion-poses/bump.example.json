@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "pose_id": "authored_bump",
+  "frame_id": "authored_vehicle_frame",
+  "coordinate_system": "right_handed_x_forward_y_left_z_up_m",
+  "source": {"kind": "synthetic_fixture", "description": "Hand-authored arithmetic positions; not a Blender observation or complete kinematic solution."},
+  "anchors": {
+    "lower_mount": {"status": "observed", "position_m": [0, 0, 0]},
+    "outer_ball_joint": {"status": "observed", "position_m": [0.32, 0, 0.24]},
+    "damper_top": {"status": "observed", "position_m": [0.2, 0, 0.6]},
+    "damper_lower": {"status": "observed", "position_m": [0.32, 0, 0.24]}
+  }
+}

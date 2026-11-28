@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "project_id": "SyntheticBoxes",
+  "operation_id": "mass001",
+  "frame_id": "VehicleFrame",
+  "coordinate_system": "right_handed_x_forward_y_left_z_up_m",
+  "components": [
+    {
+      "id": "BoxA",
+      "owned_mass_ids": [
+        "BoxAMass"
+      ],
+      "mass_kg": 3,
+      "center_m": [
+        -2,
+        0,
+        0
+      ],
+      "principal_inertia_kg_m2": [
+        2,
+        2,
+        2
+      ],
+      "principal_frame_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "source": "Two uniform cubes",
+        "scope": "Each cube has side 2 m and mass 3 kg; inertia 2 kg m^2."
+      }
+    },
+    {
+      "id": "BoxB",
+      "owned_mass_ids": [
+        "BoxBMass"
+      ],
+      "mass_kg": 3,
+      "center_m": [
+        2,
+        0,
+        0
+      ],
+      "principal_inertia_kg_m2": [
+        2,
+        2,
+        2
+      ],
+      "principal_frame_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "source": "Two uniform cubes",
+        "scope": "Each cube has side 2 m and mass 3 kg; inertia 2 kg m^2."
+      }
+    }
+  ]
+}

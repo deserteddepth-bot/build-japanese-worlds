@@ -1,0 +1,5 @@
+# Tested host-tool environment: Python 3.12.14 on Linux.
+# Only the conditional camera helper needs these packages.
+# Blender-facing tools use Blender's own Python runtime.
+numpy==2.3.5
+scipy==1.17.0

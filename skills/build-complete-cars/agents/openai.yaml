@@ -1,0 +1,15 @@
+interface:
+  display_name: Complete Car Modeling
+  short_description: Reference-led cars, mechanics, interiors and damage
+  default_prompt: Use $build-complete-cars to build and verify a coherent complete
+    car in Blender from my references, including bodywork, engine, drivetrain, suspension,
+    interior, materials, and the declared game deformation target.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

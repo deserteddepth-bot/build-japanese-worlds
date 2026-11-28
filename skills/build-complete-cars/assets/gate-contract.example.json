@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "project_id": "ExampleVehicleProject",
+  "vehicle_id": "ExampleReferenceCar",
+  "profile": "game_soft_body",
+  "through": "V0",
+  "scene_revision": "candidate_001",
+  "contract_revision": "draft_001",
+  "scene": {
+    "path": "project/candidate.blend",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "vehicle_contract": {
+    "path": "vehicle-contract.example.json",
+    "sha256": "2a2b043025cee9b9ce9281d4061a47f235a7ed543b210b2d5d55de68142ea1c6"
+  },
+  "dependencies": [
+    {
+      "id": "PrimaryReference",
+      "path": "references/front_three_quarter.jpg",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "checks": [
+    {
+      "id": "baseline",
+      "record_kind": "blender_observation",
+      "scope": "The saved candidate and declared project inputs before vehicle construction.",
+      "criterion": {
+        "mode": "review",
+        "acceptance": "Actual Blender observation records the candidate identity, scene state, scale basis, existing components, protected work and tool/runtime availability."
+      },
+      "dependency_ids": [
+        "PrimaryReference"
+      ],
+      "artifact_roles": [
+        "observation_report"
+      ]
+    },
+    {
+      "id": "solver_selection",
+      "record_kind": "authored_review",
+      "scope": "The selected game soft-body implementation for this vehicle project.",
+      "criterion": {
+        "mode": "review",
+        "acceptance": "A source-backed solver contract identifies the actual engine/plugin/version, deformable and rigid representations, collision/binding/coupling plan, required damage behaviors and remaining runtime proof."
+      },
+      "dependency_ids": [
+        "PrimaryReference"
+      ],
+      "artifact_roles": [
+        "solver_contract"
+      ]
+    }
+  ],
+  "evidence": []
+}

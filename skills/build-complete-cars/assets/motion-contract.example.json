@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "operation_id": "synthetic_corner_review_001",
+  "frame_id": "authored_vehicle_frame",
+  "coordinate_system": "right_handed_x_forward_y_left_z_up_m",
+  "baseline_pose_id": "neutral",
+  "required_pose_ids": ["neutral", "authored_bump"],
+  "scope": "Synthetic four-anchor arithmetic fixture only. This is not a measured car, complete suspension mechanism, solver output, collision check or engine integration.",
+  "constraints": [
+    {
+      "id": "lower_arm_length",
+      "kind": "rigid_link",
+      "anchor_a": "lower_mount",
+      "anchor_b": "outer_ball_joint",
+      "tolerance_m": 0.0001,
+      "basis": "Authored test: one 0.4 m link rotates around a fixed mount; tolerance is a numerical fixture choice."
+    },
+    {
+      "id": "damper_length",
+      "kind": "telescoping_link",
+      "anchor_a": "damper_top",
+      "anchor_b": "damper_lower",
+      "min_length_m": 0.35,
+      "max_length_m": 0.65,
+      "tolerance_m": 0.0001,
+      "basis": "Authored test interval only; not a real damper's travel or mechanical limit."
+    },
+    {
+      "id": "lower_mount_fixed",
+      "kind": "fixed_anchor",
+      "anchor": "lower_mount",
+      "tolerance_m": 0.0001,
+      "basis": "This supplied reference-frame point remains fixed in the two arithmetic fixtures."
+    },
+    {
+      "id": "damper_top_fixed",
+      "kind": "fixed_anchor",
+      "anchor": "damper_top",
+      "tolerance_m": 0.0001,
+      "basis": "This supplied reference-frame point remains fixed in the two arithmetic fixtures."
+    }
+  ]
+}
